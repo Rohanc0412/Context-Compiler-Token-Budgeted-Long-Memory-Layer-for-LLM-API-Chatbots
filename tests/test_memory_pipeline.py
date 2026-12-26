@@ -1,13 +1,11 @@
 import uuid
 
-import pytest
-
 from app.core.config import get_settings
 from app.db import models
-from app.services.memory_gate import MemoryGate, GateResult
-from app.services.memory_candidate_extractor import MemoryCandidateExtractor, Candidate, canonical_key
-from app.services.memory_verifier import verify_candidates
+from app.services.memory_candidate_extractor import Candidate, MemoryCandidateExtractor, canonical_key
+from app.services.memory_gate import GateResult, MemoryGate
 from app.services.memory_pipeline import MemoryPipeline
+from app.services.memory_verifier import verify_candidates
 
 
 def reset_settings(monkeypatch, env: dict | None = None):

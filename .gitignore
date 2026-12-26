@@ -33,3 +33,12 @@ pip-wheel-metadata/
 
 # Alembic
 alembic.ini.bak
+
+.ruff_cache/
+evidence.json
+evidence_retention.png
+*.sqlite3
+
+paired.jsonl
+pilot-results.jsonl
+pilot-status.log

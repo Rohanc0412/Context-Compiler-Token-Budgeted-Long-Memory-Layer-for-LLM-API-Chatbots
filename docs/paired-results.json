@@ -1,0 +1,770 @@
+{
+  "overall": {
+    "all": {
+      "recent": {
+        "hits": 292,
+        "total": 1080,
+        "unknown": 216,
+        "rejected": 0,
+        "stale": 44,
+        "corrections": 216,
+        "clean_hits": 248,
+        "violations": 0
+      },
+      "structured": {
+        "hits": 764,
+        "total": 1080,
+        "unknown": 216,
+        "rejected": 0,
+        "stale": 44,
+        "corrections": 216,
+        "clean_hits": 720,
+        "violations": 0
+      },
+      "lexical": {
+        "hits": 962,
+        "total": 1080,
+        "unknown": 216,
+        "rejected": 0,
+        "stale": 94,
+        "corrections": 216,
+        "clean_hits": 868,
+        "violations": 0
+      },
+      "combined": {
+        "hits": 998,
+        "total": 1080,
+        "unknown": 216,
+        "rejected": 0,
+        "stale": 94,
+        "corrections": 216,
+        "clean_hits": 904,
+        "violations": 0
+      }
+    }
+  },
+  "budget": {
+    "128": {
+      "recent": {
+        "hits": 52,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 8,
+        "corrections": 72,
+        "clean_hits": 44,
+        "violations": 0
+      },
+      "structured": {
+        "hits": 236,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 8,
+        "corrections": 72,
+        "clean_hits": 228,
+        "violations": 0
+      },
+      "lexical": {
+        "hits": 288,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 72,
+        "clean_hits": 288,
+        "violations": 0
+      },
+      "combined": {
+        "hits": 324,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 72,
+        "clean_hits": 324,
+        "violations": 0
+      }
+    },
+    "256": {
+      "recent": {
+        "hits": 120,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 18,
+        "corrections": 72,
+        "clean_hits": 102,
+        "violations": 0
+      },
+      "structured": {
+        "hits": 264,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 18,
+        "corrections": 72,
+        "clean_hits": 246,
+        "violations": 0
+      },
+      "lexical": {
+        "hits": 337,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 47,
+        "corrections": 72,
+        "clean_hits": 290,
+        "violations": 0
+      },
+      "combined": {
+        "hits": 337,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 47,
+        "corrections": 72,
+        "clean_hits": 290,
+        "violations": 0
+      }
+    },
+    "512": {
+      "recent": {
+        "hits": 120,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 18,
+        "corrections": 72,
+        "clean_hits": 102,
+        "violations": 0
+      },
+      "structured": {
+        "hits": 264,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 18,
+        "corrections": 72,
+        "clean_hits": 246,
+        "violations": 0
+      },
+      "lexical": {
+        "hits": 337,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 47,
+        "corrections": 72,
+        "clean_hits": 290,
+        "violations": 0
+      },
+      "combined": {
+        "hits": 337,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 47,
+        "corrections": 72,
+        "clean_hits": 290,
+        "violations": 0
+      }
+    }
+  },
+  "position": {
+    "early": {
+      "recent": {
+        "hits": 0,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 72,
+        "clean_hits": 0,
+        "violations": 0
+      },
+      "structured": {
+        "hits": 216,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 72,
+        "clean_hits": 216,
+        "violations": 0
+      },
+      "lexical": {
+        "hits": 312,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 24,
+        "corrections": 72,
+        "clean_hits": 288,
+        "violations": 0
+      },
+      "combined": {
+        "hits": 324,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 24,
+        "corrections": 72,
+        "clean_hits": 300,
+        "violations": 0
+      }
+    },
+    "middle": {
+      "recent": {
+        "hits": 0,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 72,
+        "clean_hits": 0,
+        "violations": 0
+      },
+      "structured": {
+        "hits": 216,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 72,
+        "clean_hits": 216,
+        "violations": 0
+      },
+      "lexical": {
+        "hits": 314,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 24,
+        "corrections": 72,
+        "clean_hits": 290,
+        "violations": 0
+      },
+      "combined": {
+        "hits": 326,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 24,
+        "corrections": 72,
+        "clean_hits": 302,
+        "violations": 0
+      }
+    },
+    "recent": {
+      "recent": {
+        "hits": 292,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 44,
+        "corrections": 72,
+        "clean_hits": 248,
+        "violations": 0
+      },
+      "structured": {
+        "hits": 332,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 44,
+        "corrections": 72,
+        "clean_hits": 288,
+        "violations": 0
+      },
+      "lexical": {
+        "hits": 336,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 46,
+        "corrections": 72,
+        "clean_hits": 290,
+        "violations": 0
+      },
+      "combined": {
+        "hits": 348,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 46,
+        "corrections": 72,
+        "clean_hits": 302,
+        "violations": 0
+      }
+    }
+  },
+  "turns": {
+    "20": {
+      "recent": {
+        "hits": 99,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 14,
+        "corrections": 72,
+        "clean_hits": 85,
+        "violations": 0
+      },
+      "structured": {
+        "hits": 256,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 14,
+        "corrections": 72,
+        "clean_hits": 242,
+        "violations": 0
+      },
+      "lexical": {
+        "hits": 322,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 32,
+        "corrections": 72,
+        "clean_hits": 290,
+        "violations": 0
+      },
+      "combined": {
+        "hits": 334,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 32,
+        "corrections": 72,
+        "clean_hits": 302,
+        "violations": 0
+      }
+    },
+    "100": {
+      "recent": {
+        "hits": 97,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 15,
+        "corrections": 72,
+        "clean_hits": 82,
+        "violations": 0
+      },
+      "structured": {
+        "hits": 254,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 15,
+        "corrections": 72,
+        "clean_hits": 239,
+        "violations": 0
+      },
+      "lexical": {
+        "hits": 320,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 32,
+        "corrections": 72,
+        "clean_hits": 288,
+        "violations": 0
+      },
+      "combined": {
+        "hits": 332,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 32,
+        "corrections": 72,
+        "clean_hits": 300,
+        "violations": 0
+      }
+    },
+    "1000": {
+      "recent": {
+        "hits": 96,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 15,
+        "corrections": 72,
+        "clean_hits": 81,
+        "violations": 0
+      },
+      "structured": {
+        "hits": 254,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 15,
+        "corrections": 72,
+        "clean_hits": 239,
+        "violations": 0
+      },
+      "lexical": {
+        "hits": 320,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 30,
+        "corrections": 72,
+        "clean_hits": 290,
+        "violations": 0
+      },
+      "combined": {
+        "hits": 332,
+        "total": 360,
+        "unknown": 72,
+        "rejected": 0,
+        "stale": 30,
+        "corrections": 72,
+        "clean_hits": 302,
+        "violations": 0
+      }
+    }
+  },
+  "paraphrase": {
+    "False": {
+      "recent": {
+        "hits": 146,
+        "total": 540,
+        "unknown": 108,
+        "rejected": 0,
+        "stale": 21,
+        "corrections": 108,
+        "clean_hits": 125,
+        "violations": 0
+      },
+      "structured": {
+        "hits": 382,
+        "total": 540,
+        "unknown": 108,
+        "rejected": 0,
+        "stale": 21,
+        "corrections": 108,
+        "clean_hits": 361,
+        "violations": 0
+      },
+      "lexical": {
+        "hits": 540,
+        "total": 540,
+        "unknown": 108,
+        "rejected": 0,
+        "stale": 72,
+        "corrections": 108,
+        "clean_hits": 468,
+        "violations": 0
+      },
+      "combined": {
+        "hits": 540,
+        "total": 540,
+        "unknown": 108,
+        "rejected": 0,
+        "stale": 72,
+        "corrections": 108,
+        "clean_hits": 468,
+        "violations": 0
+      }
+    },
+    "True": {
+      "recent": {
+        "hits": 146,
+        "total": 540,
+        "unknown": 108,
+        "rejected": 0,
+        "stale": 23,
+        "corrections": 108,
+        "clean_hits": 123,
+        "violations": 0
+      },
+      "structured": {
+        "hits": 382,
+        "total": 540,
+        "unknown": 108,
+        "rejected": 0,
+        "stale": 23,
+        "corrections": 108,
+        "clean_hits": 359,
+        "violations": 0
+      },
+      "lexical": {
+        "hits": 422,
+        "total": 540,
+        "unknown": 108,
+        "rejected": 0,
+        "stale": 22,
+        "corrections": 108,
+        "clean_hits": 400,
+        "violations": 0
+      },
+      "combined": {
+        "hits": 458,
+        "total": 540,
+        "unknown": 108,
+        "rejected": 0,
+        "stale": 22,
+        "corrections": 108,
+        "clean_hits": 436,
+        "violations": 0
+      }
+    }
+  },
+  "family": {
+    "location": {
+      "recent": {
+        "hits": 53,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 53,
+        "violations": 0
+      },
+      "structured": {
+        "hits": 53,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 53,
+        "violations": 0
+      },
+      "lexical": {
+        "hits": 134,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 134,
+        "violations": 0
+      },
+      "combined": {
+        "hits": 134,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 134,
+        "violations": 0
+      }
+    },
+    "preference": {
+      "recent": {
+        "hits": 58,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 58,
+        "violations": 0
+      },
+      "structured": {
+        "hits": 216,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 216,
+        "violations": 0
+      },
+      "lexical": {
+        "hits": 216,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 216,
+        "violations": 0
+      },
+      "combined": {
+        "hits": 216,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 216,
+        "violations": 0
+      }
+    },
+    "correction": {
+      "recent": {
+        "hits": 63,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 44,
+        "corrections": 216,
+        "clean_hits": 19,
+        "violations": 0
+      },
+      "structured": {
+        "hits": 63,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 44,
+        "corrections": 216,
+        "clean_hits": 19,
+        "violations": 0
+      },
+      "lexical": {
+        "hits": 216,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 94,
+        "corrections": 216,
+        "clean_hits": 122,
+        "violations": 0
+      },
+      "combined": {
+        "hits": 216,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 94,
+        "corrections": 216,
+        "clean_hits": 122,
+        "violations": 0
+      }
+    },
+    "task": {
+      "recent": {
+        "hits": 63,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 63,
+        "violations": 0
+      },
+      "structured": {
+        "hits": 216,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 216,
+        "violations": 0
+      },
+      "lexical": {
+        "hits": 216,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 216,
+        "violations": 0
+      },
+      "combined": {
+        "hits": 216,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 216,
+        "violations": 0
+      }
+    },
+    "competing": {
+      "recent": {
+        "hits": 55,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 55,
+        "violations": 0
+      },
+      "structured": {
+        "hits": 216,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 216,
+        "violations": 0
+      },
+      "lexical": {
+        "hits": 180,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 180,
+        "violations": 0
+      },
+      "combined": {
+        "hits": 216,
+        "total": 216,
+        "unknown": 0,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 216,
+        "violations": 0
+      }
+    },
+    "unknown": {
+      "recent": {
+        "hits": 0,
+        "total": 0,
+        "unknown": 216,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 0,
+        "violations": 0
+      },
+      "structured": {
+        "hits": 0,
+        "total": 0,
+        "unknown": 216,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 0,
+        "violations": 0
+      },
+      "lexical": {
+        "hits": 0,
+        "total": 0,
+        "unknown": 216,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 0,
+        "violations": 0
+      },
+      "combined": {
+        "hits": 0,
+        "total": 0,
+        "unknown": 216,
+        "rejected": 0,
+        "stale": 0,
+        "corrections": 0,
+        "clean_hits": 0,
+        "violations": 0
+      }
+    }
+  }
+}

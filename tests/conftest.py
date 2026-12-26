@@ -1,18 +1,36 @@
-import pytest
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-from fastapi.testclient import TestClient
+import os
 
-from app.db.session import Base, get_db
+import pytest
+
+os.environ.update(
+    ENVIRONMENT="local",
+    API_KEYS="{}",
+    ASYNC_SUMMARIES="false",
+    DATABASE_URL="sqlite:///:memory:",
+    ENABLE_OPENAI_CLIENT="false",
+    MEMORY_GATE_PRETRAINED_ENABLED="false",
+    LLM_MEMORY_EXTRACTOR_ENABLED="false",
+    SPACY_MATCHER_ENABLED="false",
+    USE_LLM_SUMMARY="false",
+    ENABLE_SEMANTIC_CACHE="false",
+    SUMMARY_INTERVAL="10",
+    CONTEXT_WINDOW="4096",
+    INPUT_TOKEN_BUDGET="3000",
+    MAX_OUTPUT_TOKENS="512",
+)
+from fastapi.testclient import TestClient
+from sqlalchemy.orm import sessionmaker
+
+from app.db.session import Base, get_db, make_engine
 from app.main import app
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture
 def engine():
-    engine = create_engine("sqlite:///:memory:", future=True)
+    engine = make_engine("sqlite:///:memory:")
     Base.metadata.create_all(bind=engine)
     yield engine
-    Base.metadata.drop_all(bind=engine)
+    engine.dispose()
 
 
 @pytest.fixture
@@ -36,7 +54,8 @@ def client(db_session):
             pass
 
     app.dependency_overrides[get_db] = override_get_db
-    with TestClient(app) as c:
-        yield c
-    app.dependency_overrides.clear()
-
+    try:
+        with TestClient(app) as c:
+            yield c
+    finally:
+        app.dependency_overrides.clear()

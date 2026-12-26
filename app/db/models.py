@@ -1,7 +1,11 @@
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 
+from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
+    DDL,
+    JSON,
+    Boolean,
     Column,
     DateTime,
     Float,
@@ -9,31 +13,14 @@ from sqlalchemy import (
     Integer,
     String,
     Text,
-    Boolean,
-    UniqueConstraint,
-    JSON,
 )
-from sqlalchemy.dialects.postgresql import UUID, ARRAY, JSONB
+from sqlalchemy import Uuid as UUID
+from sqlalchemy import event as sqlalchemy_event
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
-from sqlalchemy import text
-from sqlalchemy import event as sqlalchemy_event
-from sqlalchemy import DDL
 
 from app.db.session import Base
-
-try:
-    from pgvector.sqlalchemy import Vector  # type: ignore
-except Exception:  # pragma: no cover - fallback if pgvector not installed
-    from sqlalchemy.types import TypeDecorator, JSON
-
-    class Vector(TypeDecorator):  # type: ignore
-        impl = JSON
-        cache_ok = True
-
-    def __init__(self, *args, **kwargs):
-        super().__init__()
-
 
 
 class Event(Base):
@@ -43,7 +30,12 @@ class Event(Base):
     session_id = Column(String, index=True, nullable=False)
     role = Column(String, nullable=False)  # user or assistant
     text = Column(Text, nullable=False)
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        server_default=func.now(),
+        nullable=False,
+    )
     metadata_json = Column(JSON().with_variant(JSONB, "postgresql"), nullable=True)
 
     chunks = relationship("EventChunk", back_populates="event", cascade="all, delete-orphan")
@@ -58,16 +50,23 @@ class EventChunk(Base):
     token_count = Column(Integer, nullable=False)
 
     event = relationship("Event", back_populates="chunks")
-    embedding = relationship("Embedding", back_populates="chunk", uselist=False, cascade="all, delete-orphan")
+    embedding = relationship(
+        "Embedding", back_populates="chunk", uselist=False, cascade="all, delete-orphan"
+    )
 
 
 class Embedding(Base):
     __tablename__ = "embeddings"
     chunk_id = Column(UUID(as_uuid=True), ForeignKey("event_chunks.chunk_id"), primary_key=True)
     # Allow variable dimensions by omitting a fixed size in Vector
-    embedding_vector = Column(Vector())
+    embedding_vector = Column(Vector().with_variant(JSON(), "sqlite"))
     model_name = Column(String, nullable=False)
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        server_default=func.now(),
+        nullable=False,
+    )
 
     chunk = relationship("EventChunk", back_populates="embedding")
 
@@ -86,7 +85,12 @@ class Memory(Base):
         nullable=False,
         default=list,
     )
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        server_default=func.now(),
+        nullable=False,
+    )
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
 
@@ -98,7 +102,12 @@ class Summary(Base):
     summary_json = Column(JSON().with_variant(JSONB, "postgresql"), nullable=False)
     last_event_id = Column(UUID(as_uuid=True), ForeignKey("events.id"), nullable=True)
     verified_at = Column(DateTime(timezone=True), nullable=True)
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        server_default=func.now(),
+        nullable=False,
+    )
 
 
 class PromptTrace(Base):
@@ -112,15 +121,25 @@ class PromptTrace(Base):
     dropped_items = Column(JSON().with_variant(JSONB, "postgresql"), nullable=False)
     total_input_tokens = Column(Integer, nullable=False)
     model_name = Column(String, nullable=False)
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        server_default=func.now(),
+        nullable=False,
+    )
 
 
 class EvalRun(Base):
     __tablename__ = "eval_runs"
     run_id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     suite_name = Column(String, nullable=False)
-    metrics_json = Column(JSONB, nullable=False)
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    metrics_json = Column(JSON().with_variant(JSONB, "postgresql"), nullable=False)
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        server_default=func.now(),
+        nullable=False,
+    )
 
 
 class UserConfig(Base):

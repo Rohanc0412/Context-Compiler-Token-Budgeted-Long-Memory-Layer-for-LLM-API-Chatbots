@@ -1,9 +1,6 @@
-import re
-import string
-from typing import Dict, List, Set
+from typing import List, Set
 
 from app.services.memory_candidate_extractor import Candidate
-
 
 ASSISTANTISH = [
     "got it",

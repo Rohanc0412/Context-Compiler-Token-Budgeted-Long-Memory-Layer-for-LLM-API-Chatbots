@@ -1,54 +1,37 @@
+"""Bounded local response cache, keyed by the exact context and output limit."""
+
 import hashlib
-import time
-from dataclasses import dataclass
-from typing import Dict, Optional
+from collections import OrderedDict
+from threading import Lock
 
 from app.core.config import get_settings
-from app.services.embedding import BaseEmbeddingProvider, get_embedding_provider
 
 
-@dataclass
-class CacheEntry:
-    response_text: str
-    created_at: float
-    embedding: list[float]
-
-
-class SemanticCache:
-    def __init__(self, provider: Optional[BaseEmbeddingProvider] = None):
-        self.provider = provider or get_embedding_provider()
-        self.store: Dict[tuple[str, str], CacheEntry] = {}
+class ResponseCache:
+    def __init__(self, capacity: int = 128):
+        self.store = OrderedDict()
+        self.capacity = capacity
+        self.lock = Lock()
         self.settings = get_settings()
 
-    def _similarity(self, a: list[float], b: list[float]) -> float:
-        # Cosine similarity
-        dot = sum(x * y for x, y in zip(a, b))
-        norm_a = sum(x * x for x in a) ** 0.5
-        norm_b = sum(y * y for y in b) ** 0.5
-        if norm_a == 0 or norm_b == 0:
-            return 0.0
-        return dot / (norm_a * norm_b)
+    @staticmethod
+    def key(user_id, session_id, model, prompt, output_limit):
+        return user_id, session_id, model, hashlib.sha256(prompt.encode()).digest(), output_limit
 
-    def get(self, user_id: str, query: str) -> Optional[str]:
-        if not self.settings.enable_semantic_cache:
-            return None
-        key = (user_id, hashlib.sha256(query.lower().encode("utf-8")).hexdigest())
-        if key not in self.store:
-            return None
-        entry = self.store[key]
-        query_embed = self.provider.embed(query)
-        score = self._similarity(query_embed, entry.embedding)
-        if score >= self.settings.semantic_cache_threshold:
-            return entry.response_text
-        return None
+    def get(self, key):
+        if self.settings.enable_semantic_cache:
+            with self.lock:
+                return self.store.get(key)
 
-    def put(self, user_id: str, query: str, response_text: str) -> None:
-        if not self.settings.enable_semantic_cache:
-            return
-        key = (user_id, hashlib.sha256(query.lower().encode("utf-8")).hexdigest())
-        self.store[key] = CacheEntry(
-            response_text=response_text,
-            created_at=time.time(),
-            embedding=self.provider.embed(query),
-        )
+    def put(self, key, response):
+        if self.settings.enable_semantic_cache:
+            with self.lock:
+                self.store[key] = response
+                if len(self.store) > self.capacity:
+                    self.store.popitem(last=False)
 
+    def clear_scope(self, user_id, session_id=None):
+        with self.lock:
+            for key in list(self.store):
+                if key[0] == user_id and (session_id is None or key[1] == session_id):
+                    del self.store[key]

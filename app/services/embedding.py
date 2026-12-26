@@ -1,5 +1,4 @@
 import hashlib
-import logging
 import random
 from abc import ABC, abstractmethod
 from typing import List, Optional
@@ -54,14 +53,5 @@ class OpenAIEmbeddingProvider(BaseEmbeddingProvider):
 def get_embedding_provider() -> BaseEmbeddingProvider:
     settings = get_settings()
     if settings.enable_openai_client and settings.openai_api_key:
-        try:
-            return OpenAIEmbeddingProvider(api_key=settings.openai_api_key, model=settings.embedding_model_name)
-        except ModuleNotFoundError:
-            logging.getLogger(__name__).warning(
-                "OpenAI client requested but not installed; falling back to mock embeddings."
-            )
-        except Exception as exc:  # pragma: no cover - defensive fallback
-            logging.getLogger(__name__).warning(
-                "OpenAI embedding provider unavailable (%s); falling back to mock.", exc
-            )
+        return OpenAIEmbeddingProvider(api_key=settings.openai_api_key, model=settings.embedding_model_name)
     return MockEmbeddingProvider()

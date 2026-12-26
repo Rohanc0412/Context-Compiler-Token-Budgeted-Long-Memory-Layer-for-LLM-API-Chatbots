@@ -13,7 +13,7 @@ class GateResult:
     confidence: float = 0.0
 
 
-class _RuleGate:
+class RuleGate:
     CUES = {
         "constraint": ["must", "cannot", "avoid", "never", "allergic", "do not", "only"],
         "preference": ["prefer", "like", "love", "do not like"],
@@ -21,7 +21,7 @@ class _RuleGate:
         "decision": ["decided", "finalized", "choose", "agreed"],
     }
 
-    def predict(self, text: str, threshold: float) -> GateResult:
+    def predict(self, text: str, threshold: float = 0.55) -> GateResult:
         lower = text.lower()
         probs: Dict[str, float] = {}
         for t, cues in self.CUES.items():
@@ -29,7 +29,24 @@ class _RuleGate:
             probs[t] = min(1.0, 0.3 * hits)
         top_type = max(probs, key=probs.get) if probs else "none"
         conf = probs.get(top_type, 0.0)
-        worthy = conf >= threshold
+        # A direct statement is strong evidence even with a single matching cue.
+        explicit = lower.strip().startswith(
+            (
+                "i prefer ",
+                "i must ",
+                "i cannot ",
+                "task:",
+                "todo:",
+                "we decided ",
+                "decision:",
+                "remind me ",
+                "i like ",
+                "i love ",
+                "i do not like ",
+            )
+        )
+        reversal = lower.rstrip(".! ").endswith((" are okay now", " is okay now"))
+        worthy = conf >= threshold or explicit or reversal
         return GateResult(worthy=worthy, probs=probs, top_type=top_type, confidence=conf)
 
 
@@ -37,7 +54,7 @@ class MemoryGate:
     def __init__(self):
         self.settings = get_settings()
         self._pretrained = None
-        self._rule = _RuleGate()
+        self._rule = RuleGate()
         if self.settings.memory_gate_enabled:
             self._load_or_fallback()
 
@@ -45,8 +62,8 @@ class MemoryGate:
         # Try pretrained embeddings gate first if enabled
         if self.settings.memory_gate_pretrained_enabled:
             try:
-                from sentence_transformers import SentenceTransformer
                 import numpy as np
+                from sentence_transformers import SentenceTransformer
 
                 class _PretrainedGate:
                     def __init__(self, model_name: str):
@@ -77,7 +94,8 @@ class MemoryGate:
                             "none": ["hello", "thanks"],
                         }
                         self.proto_embed = {
-                            k: np.mean(self.model.encode(v, normalize_embeddings=True), axis=0) for k, v in self.prototypes.items()
+                            k: np.mean(self.model.encode(v, normalize_embeddings=True), axis=0)
+                            for k, v in self.prototypes.items()
                         }
 
                     def predict(self, text: str, threshold: float, type_threshold: float) -> GateResult:
@@ -95,11 +113,15 @@ class MemoryGate:
                         return GateResult(worthy=worthy, probs=scores, top_type=top_type, confidence=conf)
 
                 self._pretrained = _PretrainedGate(self.settings.memory_gate_pretrained_model)
-                logging.getLogger(__name__).info("Loaded pretrained memory gate model %s", self.settings.memory_gate_pretrained_model)
+                logging.getLogger(__name__).info(
+                    "Loaded pretrained memory gate model %s", self.settings.memory_gate_pretrained_model
+                )
                 self._loaded = True
                 return
             except Exception as exc:  # pragma: no cover - defensive fallback
-                logging.getLogger(__name__).warning("Pretrained gate unavailable (%s); using rule gate.", exc)
+                logging.getLogger(__name__).warning(
+                    "Pretrained gate unavailable (%s); using rule gate.", exc
+                )
 
     def predict(self, text: str) -> GateResult:
         threshold = self.settings.memory_gate_threshold

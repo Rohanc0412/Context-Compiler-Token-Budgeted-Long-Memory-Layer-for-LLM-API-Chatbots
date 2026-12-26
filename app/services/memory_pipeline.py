@@ -1,22 +1,33 @@
-import logging
 from typing import List, Set
 
 from sqlalchemy.orm import Session
 
-from app.core.config import get_settings
+from app.core.config import Settings, get_settings
 from app.db import models
-from app.services.memory_gate import MemoryGate, GateResult
-from app.services.memory_candidate_extractor import MemoryCandidateExtractor, Candidate, canonical_key
-from app.services.memory_verifier import verify_candidates
 from app.services.llm_structured_memory_extractor import LLMStructuredMemoryExtractor
+from app.services.memory_candidate_extractor import (
+    Candidate,
+    MemoryCandidateExtractor,
+    canonical_key,
+)
+from app.services.memory_gate import GateResult, MemoryGate, RuleGate
+from app.services.memory_verifier import verify_candidates
 
 
 class MemoryPipeline:
-    def __init__(self):
+    def __init__(self, *, offline=False):
         self.settings = get_settings()
-        self.gate = MemoryGate()
-        self.extractor = MemoryCandidateExtractor()
-        self.llm_extractor = LLMStructuredMemoryExtractor()
+        if offline:
+            self.settings = Settings(
+                memory_extraction_enabled=True,
+                memory_extract_roles="user",
+                memory_gate_enabled=True,
+                memory_gate_threshold=0.55,
+                llm_memory_extractor_enabled=False,
+            )
+        self.gate = RuleGate() if offline else MemoryGate()
+        self.extractor = MemoryCandidateExtractor(offline=offline)
+        self.llm_extractor = None if offline else LLMStructuredMemoryExtractor()
 
     def _role_allowed(self, role: str) -> bool:
         roles = {r.strip().lower() for r in self.settings.memory_extract_roles.split(",")}
@@ -37,19 +48,25 @@ class MemoryPipeline:
         stored: List[models.Memory] = []
         existing = self._existing_active(db, event.user_id, event.session_id)
         existing_by_key = {
-            m.value_json.get("canonical_key", canonical_key(m.type, m.value_json.get("text", ""), f"{event.user_id}:{event.session_id}")): m
+            m.value_json.get(
+                "canonical_key",
+                canonical_key(m.type, m.value_json.get("text", ""), f"{event.user_id}:{event.session_id}"),
+            ): m
             for m in existing
         }
         for cand in candidates:
             existing_mem = existing_by_key.get(cand.canonical_key)
             if existing_mem:
                 # upsert: extend source_event_ids
-                ids = set(existing_mem.source_event_ids or [])
-                ids.add(event.id)
-                existing_mem.source_event_ids = list(ids)
-                existing_mem.value_json["text"] = cand.value
-                existing_mem.value_json["canonical_key"] = cand.canonical_key
-                existing_mem.value_json["metadata"] = cand.metadata
+                ids = {str(item): item for item in existing_mem.source_event_ids or []}
+                ids[str(event.id)] = event.id
+                existing_mem.source_event_ids = list(ids.values())
+                existing_mem.value_json = {
+                    **existing_mem.value_json,
+                    "text": cand.value,
+                    "canonical_key": cand.canonical_key,
+                    "metadata": cand.metadata,
+                }
                 existing_mem.confidence = cand.confidence
                 db.add(existing_mem)
                 stored.append(existing_mem)
@@ -85,17 +102,24 @@ class MemoryPipeline:
         if new_mem.type not in ("constraint", "preference"):
             return None
         new_text = (new_mem.value_json.get("text") or "").lower()
-        neg_tokens = {"not", "no", "never", "avoid", "cannot", "can't", "dont", "don't"}
-        new_has_neg = any(tok in new_text for tok in neg_tokens)
-        new_words = set(new_text.replace(",", " ").split())
+
+        def subject(text):
+            for prefix in ("avoid ", "do not ", "never "):
+                if text.startswith(prefix):
+                    return text[len(prefix) :], False
+            for suffix in (" are okay now", " is okay now"):
+                if text.endswith(suffix):
+                    return text[: -len(suffix)], True
+            return text, None
+
+        target, allowed = subject(new_text)
+        if allowed is None:
+            return None
         for mem in existing:
             if mem.type != new_mem.type or mem.status != "active":
                 continue
-            old_text = (mem.value_json.get("text") or "").lower()
-            old_has_neg = any(tok in old_text for tok in neg_tokens)
-            overlap = new_words.intersection(set(old_text.replace(",", " ").split()))
-            overlap = {w for w in overlap if len(w) > 2}
-            if overlap and new_has_neg != old_has_neg:
+            old_target, old_allowed = subject(mem.value_json["text"].lower())
+            if old_target == target and old_allowed is not None and allowed != old_allowed:
                 return mem
         return None
 
@@ -104,7 +128,9 @@ class MemoryPipeline:
             return []
         if not self._role_allowed(event.role):
             return []
-        gate_result: GateResult = self.gate.predict(event.text) if self.settings.memory_gate_enabled else GateResult(worthy=True)
+        gate_result: GateResult = (
+            self.gate.predict(event.text) if self.settings.memory_gate_enabled else GateResult(worthy=True)
+        )
         if not gate_result.worthy:
             return []
 
@@ -117,15 +143,21 @@ class MemoryPipeline:
 
         existing = self._existing_active(db, event.user_id, event.session_id)
         existing_keys: Set[str] = {
-            m.value_json.get("canonical_key", canonical_key(m.type, m.value_json.get("text", ""), scope)) for m in existing
+            m.value_json.get("canonical_key", canonical_key(m.type, m.value_json.get("text", ""), scope))
+            for m in existing
         }
-        candidates = verify_candidates(candidates, existing_keys)
+        # Repeated evidence must reach _store so its source ID is retained.
+        candidates = verify_candidates(candidates, set())
 
         # LLM fallback if enabled and needed
         if self.settings.llm_memory_extractor_enabled:
             best_conf = max([c.confidence for c in candidates], default=0.0)
-            if (not candidates or best_conf < self.settings.llm_memory_extractor_min_conf) and gate_result.worthy:
-                llm_cands = self.llm_extractor.extract(event.text, event.user_id, event.session_id, str(event.id), existing_keys)
+            if (
+                not candidates or best_conf < self.settings.llm_memory_extractor_min_conf
+            ) and gate_result.worthy:
+                llm_cands = self.llm_extractor.extract(
+                    event.text, event.user_id, event.session_id, str(event.id), existing_keys
+                )
                 candidates.extend(llm_cands)
 
         if not candidates:

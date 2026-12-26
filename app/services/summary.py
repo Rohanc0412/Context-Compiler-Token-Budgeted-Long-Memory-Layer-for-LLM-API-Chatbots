@@ -1,6 +1,6 @@
-from collections import defaultdict
-from typing import Dict, List, Optional, Any
 import json
+from collections import defaultdict
+from typing import Any, Dict, List
 from uuid import UUID
 
 from sqlalchemy.orm import Session
@@ -48,6 +48,13 @@ class SummaryService:
             .limit(5)
             .all()
         )
+        retired = (
+            db.query(models.Memory)
+            .filter_by(user_id=user_id, session_id=session_id, status="outdated")
+            .all()
+        )
+        retired_ids = {str(eid) for m in retired for eid in m.source_event_ids}
+        events = [e for e in events if str(e.id) not in retired_ids]
         key_context = [{"event_id": str(ev.id), "role": ev.role, "text": ev.text} for ev in events][::-1]
         summary_json = {
             "preferences": grouped.get("preference", []),
@@ -67,7 +74,6 @@ class SummaryService:
         db.add(summary)
         db.commit()
         db.refresh(summary)
-        self._mark_outdated(db, user_id, session_id)
         return summary
 
     def generate_summary_llm(self, db: Session, user_id: str, session_id: str) -> models.Summary:
@@ -79,7 +85,13 @@ class SummaryService:
             .limit(self.settings.summary_window_events)
             .all()
         )
-        events = list(reversed(events))
+        retired = (
+            db.query(models.Memory)
+            .filter_by(user_id=user_id, session_id=session_id, status="outdated")
+            .all()
+        )
+        retired_ids = {str(eid) for m in retired for eid in m.source_event_ids}
+        events = [e for e in reversed(events) if str(e.id) not in retired_ids]
         memories = (
             db.query(models.Memory)
             .filter(
@@ -126,25 +138,4 @@ class SummaryService:
         db.add(summary)
         db.commit()
         db.refresh(summary)
-        self._mark_outdated(db, user_id, session_id)
         return summary
-
-    def _mark_outdated(self, db: Session, user_id: str, session_id: str) -> None:
-        # If multiple memories of same type exist, keep most recent active.
-        memories = (
-            db.query(models.Memory)
-            .filter(
-                models.Memory.user_id == user_id,
-                models.Memory.session_id == session_id,
-            )
-            .order_by(models.Memory.created_at.desc())
-            .all()
-        )
-        latest_by_type: Dict[str, models.Memory] = {}
-        for mem in memories:
-            if mem.type not in latest_by_type:
-                latest_by_type[mem.type] = mem
-            else:
-                if mem.status == "active":
-                    mem.status = "outdated"
-        db.commit()

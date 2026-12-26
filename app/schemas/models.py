@@ -1,13 +1,13 @@
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Literal, Optional
 from uuid import UUID
 
 from pydantic import BaseModel, Field
 
 
 class EventCreate(BaseModel):
-    user_id: str
-    session_id: str
-    role: str
+    user_id: str = Field(..., min_length=1)
+    session_id: str = Field(..., min_length=1)
+    role: Literal["user", "assistant"]
     text: str
     metadata_json: Optional[Dict[str, Any]] = None
 
@@ -17,11 +17,11 @@ class EventResponse(BaseModel):
 
 
 class ChatRequest(BaseModel):
-    user_id: str
-    session_id: str
-    message: str
-    input_budget_tokens: Optional[int] = None
-    max_output_tokens: Optional[int] = None
+    user_id: str = Field(..., min_length=1)
+    session_id: str = Field(..., min_length=1)
+    message: str = Field(..., min_length=1)
+    input_budget_tokens: Optional[int] = Field(None, gt=0)
+    max_output_tokens: Optional[int] = Field(None, gt=0)
 
 
 class ChatResponse(BaseModel):
@@ -30,11 +30,11 @@ class ChatResponse(BaseModel):
 
 
 class CompileRequest(BaseModel):
-    user_id: str
-    session_id: str
-    message: str
-    input_budget_tokens: Optional[int] = None
-    max_output_tokens: Optional[int] = None
+    user_id: str = Field(..., min_length=1)
+    session_id: str = Field(..., min_length=1)
+    message: str = Field(..., min_length=1)
+    input_budget_tokens: Optional[int] = Field(None, gt=0)
+    max_output_tokens: Optional[int] = Field(None, gt=0)
 
 
 class CompileResponse(BaseModel):
@@ -42,11 +42,15 @@ class CompileResponse(BaseModel):
     trace_id: UUID
     token_counts: Dict[str, int]
     total_input_tokens: int
+    count_unit: str
+    effective_budget: int
+    included_ids: Dict[str, Any]
+    dropped_ids: Dict[str, List[str]]
 
 
 class SummaryRunRequest(BaseModel):
-    user_id: str
-    session_id: str
+    user_id: str = Field(..., min_length=1)
+    session_id: str = Field(..., min_length=1)
 
 
 class SummaryRunResponse(BaseModel):
@@ -60,8 +64,8 @@ class MemoryExportResponse(BaseModel):
 
 
 class MemoryDeleteRequest(BaseModel):
-    user_id: str
-    session_id: Optional[str] = None
+    user_id: str = Field(..., min_length=1)
+    session_id: Optional[str] = Field(None, min_length=1)
 
 
 class EvalRunRequest(BaseModel):
@@ -70,4 +74,3 @@ class EvalRunRequest(BaseModel):
 
 class EvalRunResponse(BaseModel):
     scorecard: Dict[str, Dict[str, Any]]
-

@@ -1,0 +1,407 @@
+[
+  {
+    "cases": {
+      "constraint_adherence": {
+        "budget": 128,
+        "combined": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 123
+        },
+        "lexical": {
+          "contains_expected": false,
+          "contains_stale": null,
+          "input_count": 128
+        },
+        "measure": "prompt_evidence",
+        "recent": {
+          "contains_expected": false,
+          "contains_stale": null,
+          "input_count": 100
+        },
+        "structured": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 108
+        },
+        "turns": 20,
+        "unit": "words"
+      },
+      "distractors": {
+        "budget": 128,
+        "combined": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 115
+        },
+        "lexical": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 109
+        },
+        "measure": "prompt_evidence",
+        "recent": {
+          "contains_expected": false,
+          "contains_stale": null,
+          "input_count": 101
+        },
+        "structured": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 107
+        },
+        "turns": 20,
+        "unit": "words"
+      },
+      "long_task_continuity": {
+        "budget": 128,
+        "combined": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 117
+        },
+        "lexical": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 109
+        },
+        "measure": "prompt_evidence",
+        "recent": {
+          "contains_expected": false,
+          "contains_stale": null,
+          "input_count": 100
+        },
+        "structured": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 108
+        },
+        "turns": 20,
+        "unit": "words"
+      },
+      "needle_recall": {
+        "budget": 128,
+        "combined": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 107
+        },
+        "lexical": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 107
+        },
+        "measure": "prompt_evidence",
+        "recent": {
+          "contains_expected": false,
+          "contains_stale": null,
+          "input_count": 98
+        },
+        "structured": {
+          "contains_expected": false,
+          "contains_stale": null,
+          "input_count": 98
+        },
+        "turns": 20,
+        "unit": "words"
+      },
+      "temporal_update": {
+        "budget": 128,
+        "combined": {
+          "contains_expected": true,
+          "contains_stale": false,
+          "input_count": 124
+        },
+        "lexical": {
+          "contains_expected": false,
+          "contains_stale": false,
+          "input_count": 125
+        },
+        "measure": "prompt_evidence",
+        "recent": {
+          "contains_expected": false,
+          "contains_stale": false,
+          "input_count": 101
+        },
+        "structured": {
+          "contains_expected": true,
+          "contains_stale": false,
+          "input_count": 109
+        },
+        "turns": 20,
+        "unit": "words"
+      }
+    },
+    "turns": 20
+  },
+  {
+    "cases": {
+      "constraint_adherence": {
+        "budget": 128,
+        "combined": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 123
+        },
+        "lexical": {
+          "contains_expected": false,
+          "contains_stale": null,
+          "input_count": 128
+        },
+        "measure": "prompt_evidence",
+        "recent": {
+          "contains_expected": false,
+          "contains_stale": null,
+          "input_count": 100
+        },
+        "structured": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 108
+        },
+        "turns": 100,
+        "unit": "words"
+      },
+      "distractors": {
+        "budget": 128,
+        "combined": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 115
+        },
+        "lexical": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 109
+        },
+        "measure": "prompt_evidence",
+        "recent": {
+          "contains_expected": false,
+          "contains_stale": null,
+          "input_count": 101
+        },
+        "structured": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 107
+        },
+        "turns": 100,
+        "unit": "words"
+      },
+      "long_task_continuity": {
+        "budget": 128,
+        "combined": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 117
+        },
+        "lexical": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 109
+        },
+        "measure": "prompt_evidence",
+        "recent": {
+          "contains_expected": false,
+          "contains_stale": null,
+          "input_count": 100
+        },
+        "structured": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 108
+        },
+        "turns": 100,
+        "unit": "words"
+      },
+      "needle_recall": {
+        "budget": 128,
+        "combined": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 107
+        },
+        "lexical": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 107
+        },
+        "measure": "prompt_evidence",
+        "recent": {
+          "contains_expected": false,
+          "contains_stale": null,
+          "input_count": 98
+        },
+        "structured": {
+          "contains_expected": false,
+          "contains_stale": null,
+          "input_count": 98
+        },
+        "turns": 100,
+        "unit": "words"
+      },
+      "temporal_update": {
+        "budget": 128,
+        "combined": {
+          "contains_expected": true,
+          "contains_stale": false,
+          "input_count": 124
+        },
+        "lexical": {
+          "contains_expected": false,
+          "contains_stale": false,
+          "input_count": 125
+        },
+        "measure": "prompt_evidence",
+        "recent": {
+          "contains_expected": false,
+          "contains_stale": false,
+          "input_count": 101
+        },
+        "structured": {
+          "contains_expected": true,
+          "contains_stale": false,
+          "input_count": 109
+        },
+        "turns": 100,
+        "unit": "words"
+      }
+    },
+    "turns": 100
+  },
+  {
+    "cases": {
+      "constraint_adherence": {
+        "budget": 128,
+        "combined": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 123
+        },
+        "lexical": {
+          "contains_expected": false,
+          "contains_stale": null,
+          "input_count": 128
+        },
+        "measure": "prompt_evidence",
+        "recent": {
+          "contains_expected": false,
+          "contains_stale": null,
+          "input_count": 100
+        },
+        "structured": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 108
+        },
+        "turns": 1000,
+        "unit": "words"
+      },
+      "distractors": {
+        "budget": 128,
+        "combined": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 115
+        },
+        "lexical": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 109
+        },
+        "measure": "prompt_evidence",
+        "recent": {
+          "contains_expected": false,
+          "contains_stale": null,
+          "input_count": 101
+        },
+        "structured": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 107
+        },
+        "turns": 1000,
+        "unit": "words"
+      },
+      "long_task_continuity": {
+        "budget": 128,
+        "combined": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 117
+        },
+        "lexical": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 109
+        },
+        "measure": "prompt_evidence",
+        "recent": {
+          "contains_expected": false,
+          "contains_stale": null,
+          "input_count": 100
+        },
+        "structured": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 108
+        },
+        "turns": 1000,
+        "unit": "words"
+      },
+      "needle_recall": {
+        "budget": 128,
+        "combined": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 107
+        },
+        "lexical": {
+          "contains_expected": true,
+          "contains_stale": null,
+          "input_count": 107
+        },
+        "measure": "prompt_evidence",
+        "recent": {
+          "contains_expected": false,
+          "contains_stale": null,
+          "input_count": 98
+        },
+        "structured": {
+          "contains_expected": false,
+          "contains_stale": null,
+          "input_count": 98
+        },
+        "turns": 1000,
+        "unit": "words"
+      },
+      "temporal_update": {
+        "budget": 128,
+        "combined": {
+          "contains_expected": true,
+          "contains_stale": false,
+          "input_count": 124
+        },
+        "lexical": {
+          "contains_expected": false,
+          "contains_stale": false,
+          "input_count": 125
+        },
+        "measure": "prompt_evidence",
+        "recent": {
+          "contains_expected": false,
+          "contains_stale": false,
+          "input_count": 101
+        },
+        "structured": {
+          "contains_expected": true,
+          "contains_stale": false,
+          "input_count": 109
+        },
+        "turns": 1000,
+        "unit": "words"
+      }
+    },
+    "turns": 1000
+  }
+]

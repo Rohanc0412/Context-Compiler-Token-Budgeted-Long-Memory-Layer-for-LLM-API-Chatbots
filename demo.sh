@@ -2,7 +2,7 @@
 set -euo pipefail
 
 USER="u_demo"
-SESSION="s_demo_1"
+SESSION="demo_$(date +%s)_$$"
 BASE_URL="http://localhost:8000"
 HEADER="Content-Type: application/json"
 
@@ -50,8 +50,7 @@ run_summary () {
 
 echo "Using user_id=$USER session_id=$SESSION"
 
-# Step 0: clean slate
-delete_memory
+# Use a fresh session for every demo.
 
 # Step 1: seed constraint and preference in one sentence
 say_chat "I must avoid peanuts and I prefer vegan meals."

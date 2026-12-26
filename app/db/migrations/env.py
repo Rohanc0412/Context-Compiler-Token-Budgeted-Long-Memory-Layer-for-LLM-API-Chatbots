@@ -1,11 +1,11 @@
 from logging.config import fileConfig
 
-from sqlalchemy import engine_from_config, pool
 from alembic import context
+from sqlalchemy import engine_from_config, pool
 
 from app.core.config import get_settings
+from app.db import models  # noqa: F401 - register ORM tables
 from app.db.session import Base
-from app.db import models
 
 config = context.config
 
@@ -55,4 +55,3 @@ if context.is_offline_mode():
     run_migrations_offline()
 else:
     run_migrations_online()
-

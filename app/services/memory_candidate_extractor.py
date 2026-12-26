@@ -5,7 +5,6 @@ from typing import Dict, List, Optional
 
 from app.core.config import get_settings
 
-
 STOP_PUNCT = set(string.punctuation)
 
 
@@ -35,10 +34,10 @@ class Candidate:
 
 
 class MemoryCandidateExtractor:
-    def __init__(self):
+    def __init__(self, *, offline=False):
         self.settings = get_settings()
         self.nlp = None
-        if self.settings.spacy_matcher_enabled:
+        if not offline and self.settings.spacy_matcher_enabled:
             try:
                 import spacy
                 from spacy.matcher import Matcher
@@ -69,6 +68,11 @@ class MemoryCandidateExtractor:
             if cue in lower:
                 idx = lower.find(cue)
                 value = clause[idx + len(cue) :].strip(" :,-")
+                # Preserve polarity so prohibitions cannot turn into permissions.
+                if value and cue in {"i cannot", "i can't", "i should not", "do not", "i do not like"}:
+                    value = ("do not like " if cue == "i do not like" else "do not ") + value
+                elif value and cue in {"avoid", "never"}:
+                    value = cue + " " + value
                 return value or None
         return None
 
@@ -197,7 +201,9 @@ class MemoryCandidateExtractor:
                             metadata=metadata,
                         )
                     )
-            value = self._extract_value_after_cue(clause, ["we decided to", "we decided", "decision", "we chose"])
+            value = self._extract_value_after_cue(
+                clause, ["we decided to", "we decided", "decision", "we chose"]
+            )
             if value:
                 norm = _normalize_value(value)
                 key = canonical_key("decision", norm, scope)

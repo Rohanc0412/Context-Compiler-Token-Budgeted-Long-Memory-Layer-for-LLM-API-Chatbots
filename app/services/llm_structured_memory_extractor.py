@@ -1,10 +1,10 @@
 import json
 import time
-from typing import List, Tuple
+from typing import List
 
 from app.core.config import get_settings
-from app.schemas.memory_extraction import LLMMemoryResponse, LLMMemoryItem
-from app.services.llm_client import get_llm_client, BaseLLMClient
+from app.schemas.memory_extraction import LLMMemoryResponse
+from app.services.llm_client import BaseLLMClient, get_llm_client
 from app.services.memory_candidate_extractor import Candidate, canonical_key
 from app.services.memory_verifier import verify_candidates
 

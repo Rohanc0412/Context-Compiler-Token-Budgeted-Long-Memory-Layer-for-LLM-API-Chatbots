@@ -1,6 +1,6 @@
 from typing import List, Optional
-from pydantic import BaseModel, validator
 
+from pydantic import BaseModel, validator
 
 ALLOWED_TYPES = {"constraint", "preference", "task", "decision"}
 

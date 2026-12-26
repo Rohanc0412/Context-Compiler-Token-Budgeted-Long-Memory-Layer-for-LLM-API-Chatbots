@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context Inspector</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5f1;color:#1c302c;font:16px/1.5 system-ui;margin:0}
+main{max-width:1150px;margin:auto;padding:4vw}header,section,nav{display:flex;gap:18px;flex-wrap:wrap}
+header{justify-content:space-between;align-items:center}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.05em;margin:0}
+h2{font-size:19px;margin:0}small,label{font-weight:650;color:#46615a}
+nav{margin:24px 0}select{display:block;font:inherit;padding:9px 15px;margin-top:4px;border:1px solid #abbab3;border-radius:6px;background:white;color:inherit}
+article{background:white;border:1px solid #d5ded9;border-radius:12px;padding:22px;flex:1 1 340px;min-width:0}
+aside{background:#173e36;color:#edf7ec;border-radius:12px;padding:18px 22px;margin-bottom:22px}
+aside p{margin:3px 0}pre{font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+meter{width:100%;height:18px}summary{cursor:pointer;color:#456258}strong{color:#0a755b}
+.miss{color:#a34d1c}footer{margin-top:24px;color:#58706a;font-size:14px}
+</style>
+<main>
+<header><h1>Context Inspector</h1><small>100 turns  /  synthetic data  /  offline</small></header>
+<p>Change the budget and compare the evidence that reaches the model.</p>
+<nav>
+<label>Scenario<select id="scenario"></select></label>
+<label>Input budget<select id="budget"></select></label>
+<label>Compare recent history with<select id="method"><option value="combined">Keywords + memory</option><option value="lexical">Keywords</option><option value="structured">Structured memory</option></select></label>
+</nav>
+<aside id="story"></aside>
+<section id="cards" aria-live="polite"></section>
+<footer>Each view replays a measured compilation. A hit requires the expected value and its source. No answer was generated. Counts use cl100k_base tokens.</footer>
+</main>
+<script>
+const data=FIXTURE_DATA;
+const el=id=>document.getElementById(id);
+function add(parent,tag,text){const child=document.createElement(tag);child.textContent=text;parent.append(child);return child}
+for(const [id,c] of Object.entries(data.cases))el('scenario').add(new Option([c.family,c.position,c.paraphrase?'paraphrased':'direct'].join(' / '),id));
+el('scenario').value='2718/location/recent/0';
+for(const limit of Object.keys(data.runs))el('budget').add(new Option(limit+' tokens',limit));
+el('budget').value='256';
+function draw(){
+ const id=el('scenario').value, limit=el('budget').value, method=el('method'), story=el('story'), cards=el('cards');
+ const c=data.cases[id], run=data.runs[limit][id];
+ story.replaceChildren();cards.replaceChildren();
+ if(c.previous)add(story,'p','Turn '+c.target+' / '+c.previous);
+ add(story,'p','Turn '+(c.target+1)+' / '+c.fact);
+ add(story,'p','Turn '+(c.target+2)+' / '+c.foil);
+ add(story,'p','Question / '+c.question);add(story,'p','Expected / '+(c.answer||'UNKNOWN'));
+ for(const [title,row] of [['Recent history',run.recent],[method.selectedOptions[0].text,run[method.value]]]){
+ const panel=add(cards,'article','');add(panel,'h2',title);
+ const status=add(panel,'strong',row.retained===null?'Unanswerable control':row.retained?'Evidence retained':'Evidence missing');
+ if(!row.retained)status.className='miss';if(row.stale)add(panel,'div','Warning: previous value also present').className='miss';
+ const meter=add(panel,'meter','');meter.max=Number(limit);meter.value=row.input_count;meter.setAttribute('aria-label','Words used');
+ add(panel,'div',row.input_count+' of '+limit+' tokens  /  '+(limit-row.input_count)+' remaining');
+ const details=add(panel,'details','');add(details,'summary','Section counts and dropped sources');
+ add(details,'pre',JSON.stringify({tokens:row.sections,droppedForBudget:row.dropped},null,2));
+ add(panel,'pre',row.prompt);
+ }
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=draw);draw();
+</script>
+</html>

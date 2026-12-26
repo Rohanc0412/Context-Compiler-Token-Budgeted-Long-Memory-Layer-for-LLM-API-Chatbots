@@ -1,47 +1,31 @@
+"""Plot a JSON report from python -m scripts.benchmark."""
+
 import json
-import os
+import sys
+from pathlib import Path
 
 import matplotlib.pyplot as plt
-from sqlalchemy import create_engine, text
-
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql+psycopg2://app:app@db:5432/app")
 
 
-def load_eval_runs():
-    engine = create_engine(DATABASE_URL, future=True)
-    with engine.connect() as conn:
-        rows = conn.execute(text("SELECT suite_name, metrics_json FROM eval_runs")).all()
-    return [(row[0], row[1] if isinstance(row[1], dict) else json.loads(row[1])) for row in rows]
-
-
-def plot_prompt_tokens(data):
-    suites = [name for name, _ in data]
-    tokens = [metrics.get("prompt_tokens_per_turn", 0) for _, metrics in data]
-    plt.figure(figsize=(8, 4))
-    plt.bar(suites, tokens)
-    plt.ylabel("Prompt tokens per turn")
-    plt.xticks(rotation=30, ha="right")
-    plt.tight_layout()
-    plt.savefig("prompt_tokens_per_turn.png")
-
-
-def plot_success_rates(data):
-    suites = [name for name, _ in data]
-    success = [metrics.get("success_rate", 0) for _, metrics in data]
-    plt.figure(figsize=(8, 4))
-    plt.bar(suites, success, color="green")
-    plt.ylabel("Success rate")
-    plt.xticks(rotation=30, ha="right")
-    plt.tight_layout()
-    plt.savefig("success_rate.png")
+def plot(path):
+    runs = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+    fig, ax = plt.subplots(figsize=(7, 4))
+    for method in ("recent", "structured", "lexical", "combined"):
+        rates = [
+            sum(row[method]["contains_expected"] for row in run["cases"].values()) / len(run["cases"])
+            for run in runs
+        ]
+        ax.plot([run["turns"] for run in runs], rates, marker="o", label=method)
+    ax.set(
+        xlabel="Conversation turns",
+        ylabel="Fraction containing expected evidence",
+        ylim=(-0.05, 1.05),
+        title="Prompt evidence on synthetic conversations",
+    )
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig("evidence_retention.png")
 
 
 if __name__ == "__main__":
-    runs = load_eval_runs()
-    if not runs:
-        print("No eval runs found.")
-    else:
-        plot_prompt_tokens(runs)
-        plot_success_rates(runs)
-        print("Wrote prompt_tokens_per_turn.png and success_rate.png")
-
+    plot(sys.argv[1])

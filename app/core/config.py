@@ -1,10 +1,15 @@
-import os
 from functools import lru_cache
-from pydantic import BaseSettings, Field
+
+try:
+    from pydantic.v1 import BaseSettings, Field
+except ImportError:
+    from pydantic import BaseSettings, Field
 
 
 class Settings(BaseSettings):
     app_name: str = "LLM Context Compiler and Memory Layer"
+    api_keys: dict[str, str] = Field(default_factory=dict, env="API_KEYS", repr=False)
+    async_summaries: bool = Field(False, env="ASYNC_SUMMARIES")
     environment: str = Field("local", env="ENVIRONMENT")
     database_url: str = Field("postgresql+psycopg2://app:app@db:5432/app", env="DATABASE_URL")
     redis_url: str = Field("redis://redis:6379/0", env="REDIS_URL")
@@ -15,7 +20,7 @@ class Settings(BaseSettings):
     max_output_tokens: int = Field(512, env="MAX_OUTPUT_TOKENS")
     context_window: int = Field(4096, env="CONTEXT_WINDOW")
     retrieval_top_k: int = Field(12, env="RETRIEVAL_TOP_K")
-    summary_interval: int = Field(10, env="SUMMARY_INTERVAL")
+    summary_interval: int = Field(10, gt=0, env="SUMMARY_INTERVAL")
     summary_high_utilization: float = Field(0.9, env="SUMMARY_HIGH_UTILIZATION")
     summary_low_utilization: float = Field(0.7, env="SUMMARY_LOW_UTILIZATION")
     use_llm_summary: bool = Field(False, env="USE_LLM_SUMMARY")
@@ -29,7 +34,7 @@ class Settings(BaseSettings):
     memory_gate_type_threshold: float = Field(0.45, env="MEMORY_GATE_TYPE_THRESHOLD")
     memory_gate_pretrained_enabled: bool = Field(False, env="MEMORY_GATE_PRETRAINED_ENABLED")
     memory_gate_pretrained_model: str = Field("all-MiniLM-L6-v2", env="MEMORY_GATE_PRETRAINED_MODEL")
-    spacy_matcher_enabled: bool = Field(True, env="SPACY_MATCHER_ENABLED")
+    spacy_matcher_enabled: bool = Field(False, env="SPACY_MATCHER_ENABLED")
     llm_memory_extractor_enabled: bool = Field(False, env="LLM_MEMORY_EXTRACTOR_ENABLED")
     llm_memory_extractor_min_conf: float = Field(0.75, env="LLM_MEMORY_EXTRACTOR_MIN_CONF")
     llm_memory_extractor_max_calls_per_session_per_hour: int = Field(

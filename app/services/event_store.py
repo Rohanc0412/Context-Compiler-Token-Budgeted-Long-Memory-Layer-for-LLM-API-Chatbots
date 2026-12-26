@@ -1,4 +1,3 @@
-import re
 from typing import List
 
 from sqlalchemy.orm import Session
@@ -7,11 +6,9 @@ from app.core.config import get_settings
 from app.core.telemetry import record_step
 from app.db import models
 from app.services.compiler import WhitespaceTokenCounter
-from app.services.embedding import get_embedding_provider
+from app.services.embedding import MockEmbeddingProvider, get_embedding_provider
 from app.services.memory_pipeline import MemoryPipeline
-
-EMAIL_RE = re.compile(r"[\\w\\.]+@[\\w\\.]+")
-PHONE_RE = re.compile(r"\\+?\\d[\\d\\-]{7,}\\d")
+from app.services.redaction import redact
 
 
 class EventStore:
@@ -30,10 +27,7 @@ class EventStore:
             db.refresh(cfg)
         return cfg.enable_memory
 
-    def redact(self, text: str) -> str:
-        redacted = EMAIL_RE.sub("[redacted-email]", text)
-        redacted = PHONE_RE.sub("[redacted-phone]", redacted)
-        return redacted
+    redact = staticmethod(redact)
 
     def chunk_text(self, text: str, target_tokens: int = 300) -> List[str]:
         words = text.split()
@@ -54,7 +48,9 @@ class EventStore:
     def chunk_and_embed(self, db: Session, event: models.Event, enable_memory: bool = True) -> None:
         if not enable_memory:
             return
-        text_for_embedding = self.redact(event.text) if self.settings.redact_before_embedding else event.text
+        text_for_embedding = (
+            self.redact(event.text) if self.settings.redact_before_embedding else event.text
+        )
         chunk_texts = self.chunk_text(text_for_embedding)
         for idx, chunk_text in enumerate(chunk_texts):
             token_count = self.token_counter.count(chunk_text)
@@ -71,7 +67,11 @@ class EventStore:
                 models.Embedding(
                     chunk_id=chunk.chunk_id,
                     embedding_vector=embedding,
-                    model_name="mock-embedding",
+                    model_name=(
+                        "mock-embedding"
+                        if isinstance(self.embedder, MockEmbeddingProvider)
+                        else self.settings.embedding_model_name
+                    ),
                 )
             )
         db.commit()
