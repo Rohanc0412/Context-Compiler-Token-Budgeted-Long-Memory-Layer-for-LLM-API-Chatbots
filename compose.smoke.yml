@@ -1,0 +1,21 @@
+services:
+  db:
+    ports: !reset []
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d compiler_ci"]
+    environment:
+      POSTGRES_DB: compiler_ci
+  redis:
+    ports: !reset []
+  api:
+    ports: !reset []
+    environment: &smoke
+      DATABASE_URL: postgresql+psycopg2://app:app@db:5432/compiler_ci
+      ASYNC_SUMMARIES: "true"
+      OUTBOX_DELAY: "2"
+      SUMMARY_INTERVAL: "1"
+      ENABLE_OPENAI_CLIENT: "false"
+      WORKER_BROKER: redis://redis:6379/0
+      ALLOW_TEST_DATABASE: "1"
+  worker:
+    environment: *smoke

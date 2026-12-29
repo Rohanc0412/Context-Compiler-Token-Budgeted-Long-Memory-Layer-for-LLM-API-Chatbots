@@ -14,6 +14,7 @@ from app.services.embedding import MockEmbeddingProvider
 from app.services.memory_pipeline import MemoryPipeline
 from app.services.retrieval import RetrievalService
 from app.services.scenarios import cases
+from app.services.visibility import history as visible_history
 
 METHODS = ("recent", "structured", "lexical", "combined")
 BUDGETS = (128, 256, 512)
@@ -50,6 +51,7 @@ def prepare(session, case):
     session.execute(insert(models.EventChunk), parts)
     for ev in history[::2]:
         pipeline.run(session, models.Event(**ev))
+    recent = visible_history(session, "fixture", "trial", 10)
     chunks, memories = RetrievalService(MockEmbeddingProvider()).retrieve(
         session, "fixture", "trial", case.question, top_k=5
     )
@@ -59,7 +61,7 @@ def prepare(session, case):
         case.question,
         chunks,
         memories,
-        [models.Event(**ev) for ev in history[-10:]],
+        recent,
         None,
         max_output_tokens=32,
     )
@@ -113,7 +115,15 @@ def trial(compiler, case, data, source, budget, method, inspect=False):
     )
     if inspect:
         row.update(
-            prompt=trace.compiled_prompt, sections=trace.section_token_counts, dropped=trace.dropped_items
+            prompt=trace.compiled_prompt,
+            sections=trace.section_token_counts,
+            dropped=trace.dropped_items,
+            duplicates=trace.accounting["duplicate_transcript_ids"],
+            sources=sorted(included),
+            reasons=trace.accounting["reasons"],
+            memory_sources={
+                str(m.memory_id): list(map(str, m.source_event_ids)) for m in payload.structured_memories
+            },
         )
     return row
 

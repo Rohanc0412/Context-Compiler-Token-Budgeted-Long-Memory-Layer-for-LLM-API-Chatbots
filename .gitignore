@@ -42,3 +42,6 @@ evidence_retention.png
 paired.jsonl
 pilot-results.jsonl
 pilot-status.log
+.local/
+*.gguf
+*.npz

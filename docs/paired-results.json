@@ -6,19 +6,19 @@
         "total": 1080,
         "unknown": 216,
         "rejected": 0,
-        "stale": 44,
+        "stale": 0,
         "corrections": 216,
-        "clean_hits": 248,
+        "clean_hits": 292,
         "violations": 0
       },
       "structured": {
-        "hits": 764,
+        "hits": 917,
         "total": 1080,
         "unknown": 216,
         "rejected": 0,
-        "stale": 44,
+        "stale": 0,
         "corrections": 216,
-        "clean_hits": 720,
+        "clean_hits": 917,
         "violations": 0
       },
       "lexical": {
@@ -26,9 +26,9 @@
         "total": 1080,
         "unknown": 216,
         "rejected": 0,
-        "stale": 94,
+        "stale": 0,
         "corrections": 216,
-        "clean_hits": 868,
+        "clean_hits": 962,
         "violations": 0
       },
       "combined": {
@@ -36,9 +36,9 @@
         "total": 1080,
         "unknown": 216,
         "rejected": 0,
-        "stale": 94,
+        "stale": 0,
         "corrections": 216,
-        "clean_hits": 904,
+        "clean_hits": 998,
         "violations": 0
       }
     }
@@ -50,19 +50,19 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 8,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 44,
+        "clean_hits": 52,
         "violations": 0
       },
       "structured": {
-        "hits": 236,
+        "hits": 293,
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 8,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 228,
+        "clean_hits": 293,
         "violations": 0
       },
       "lexical": {
@@ -92,19 +92,19 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 18,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 102,
+        "clean_hits": 120,
         "violations": 0
       },
       "structured": {
-        "hits": 264,
+        "hits": 312,
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 18,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 246,
+        "clean_hits": 312,
         "violations": 0
       },
       "lexical": {
@@ -112,9 +112,9 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 47,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 290,
+        "clean_hits": 337,
         "violations": 0
       },
       "combined": {
@@ -122,9 +122,9 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 47,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 290,
+        "clean_hits": 337,
         "violations": 0
       }
     },
@@ -134,19 +134,19 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 18,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 102,
+        "clean_hits": 120,
         "violations": 0
       },
       "structured": {
-        "hits": 264,
+        "hits": 312,
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 18,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 246,
+        "clean_hits": 312,
         "violations": 0
       },
       "lexical": {
@@ -154,9 +154,9 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 47,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 290,
+        "clean_hits": 337,
         "violations": 0
       },
       "combined": {
@@ -164,9 +164,9 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 47,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 290,
+        "clean_hits": 337,
         "violations": 0
       }
     }
@@ -184,13 +184,13 @@
         "violations": 0
       },
       "structured": {
-        "hits": 216,
+        "hits": 288,
         "total": 360,
         "unknown": 72,
         "rejected": 0,
         "stale": 0,
         "corrections": 72,
-        "clean_hits": 216,
+        "clean_hits": 288,
         "violations": 0
       },
       "lexical": {
@@ -198,9 +198,9 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 24,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 288,
+        "clean_hits": 312,
         "violations": 0
       },
       "combined": {
@@ -208,9 +208,9 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 24,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 300,
+        "clean_hits": 324,
         "violations": 0
       }
     },
@@ -226,13 +226,13 @@
         "violations": 0
       },
       "structured": {
-        "hits": 216,
+        "hits": 288,
         "total": 360,
         "unknown": 72,
         "rejected": 0,
         "stale": 0,
         "corrections": 72,
-        "clean_hits": 216,
+        "clean_hits": 288,
         "violations": 0
       },
       "lexical": {
@@ -240,9 +240,9 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 24,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 290,
+        "clean_hits": 314,
         "violations": 0
       },
       "combined": {
@@ -250,9 +250,9 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 24,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 302,
+        "clean_hits": 326,
         "violations": 0
       }
     },
@@ -262,19 +262,19 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 44,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 248,
+        "clean_hits": 292,
         "violations": 0
       },
       "structured": {
-        "hits": 332,
+        "hits": 341,
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 44,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 288,
+        "clean_hits": 341,
         "violations": 0
       },
       "lexical": {
@@ -282,9 +282,9 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 46,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 290,
+        "clean_hits": 336,
         "violations": 0
       },
       "combined": {
@@ -292,9 +292,9 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 46,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 302,
+        "clean_hits": 348,
         "violations": 0
       }
     }
@@ -306,19 +306,19 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 14,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 85,
+        "clean_hits": 99,
         "violations": 0
       },
       "structured": {
-        "hits": 256,
+        "hits": 307,
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 14,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 242,
+        "clean_hits": 307,
         "violations": 0
       },
       "lexical": {
@@ -326,9 +326,9 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 32,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 290,
+        "clean_hits": 322,
         "violations": 0
       },
       "combined": {
@@ -336,9 +336,9 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 32,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 302,
+        "clean_hits": 334,
         "violations": 0
       }
     },
@@ -348,19 +348,19 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 15,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 82,
+        "clean_hits": 97,
         "violations": 0
       },
       "structured": {
-        "hits": 254,
+        "hits": 305,
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 15,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 239,
+        "clean_hits": 305,
         "violations": 0
       },
       "lexical": {
@@ -368,9 +368,9 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 32,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 288,
+        "clean_hits": 320,
         "violations": 0
       },
       "combined": {
@@ -378,9 +378,9 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 32,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 300,
+        "clean_hits": 332,
         "violations": 0
       }
     },
@@ -390,19 +390,19 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 15,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 81,
+        "clean_hits": 96,
         "violations": 0
       },
       "structured": {
-        "hits": 254,
+        "hits": 305,
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 15,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 239,
+        "clean_hits": 305,
         "violations": 0
       },
       "lexical": {
@@ -410,9 +410,9 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 30,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 290,
+        "clean_hits": 320,
         "violations": 0
       },
       "combined": {
@@ -420,9 +420,9 @@
         "total": 360,
         "unknown": 72,
         "rejected": 0,
-        "stale": 30,
+        "stale": 0,
         "corrections": 72,
-        "clean_hits": 302,
+        "clean_hits": 332,
         "violations": 0
       }
     }
@@ -434,19 +434,19 @@
         "total": 540,
         "unknown": 108,
         "rejected": 0,
-        "stale": 21,
+        "stale": 0,
         "corrections": 108,
-        "clean_hits": 125,
+        "clean_hits": 146,
         "violations": 0
       },
       "structured": {
-        "hits": 382,
+        "hits": 460,
         "total": 540,
         "unknown": 108,
         "rejected": 0,
-        "stale": 21,
+        "stale": 0,
         "corrections": 108,
-        "clean_hits": 361,
+        "clean_hits": 460,
         "violations": 0
       },
       "lexical": {
@@ -454,9 +454,9 @@
         "total": 540,
         "unknown": 108,
         "rejected": 0,
-        "stale": 72,
+        "stale": 0,
         "corrections": 108,
-        "clean_hits": 468,
+        "clean_hits": 540,
         "violations": 0
       },
       "combined": {
@@ -464,9 +464,9 @@
         "total": 540,
         "unknown": 108,
         "rejected": 0,
-        "stale": 72,
+        "stale": 0,
         "corrections": 108,
-        "clean_hits": 468,
+        "clean_hits": 540,
         "violations": 0
       }
     },
@@ -476,19 +476,19 @@
         "total": 540,
         "unknown": 108,
         "rejected": 0,
-        "stale": 23,
+        "stale": 0,
         "corrections": 108,
-        "clean_hits": 123,
+        "clean_hits": 146,
         "violations": 0
       },
       "structured": {
-        "hits": 382,
+        "hits": 457,
         "total": 540,
         "unknown": 108,
         "rejected": 0,
-        "stale": 23,
+        "stale": 0,
         "corrections": 108,
-        "clean_hits": 359,
+        "clean_hits": 457,
         "violations": 0
       },
       "lexical": {
@@ -496,9 +496,9 @@
         "total": 540,
         "unknown": 108,
         "rejected": 0,
-        "stale": 22,
+        "stale": 0,
         "corrections": 108,
-        "clean_hits": 400,
+        "clean_hits": 422,
         "violations": 0
       },
       "combined": {
@@ -506,9 +506,9 @@
         "total": 540,
         "unknown": 108,
         "rejected": 0,
-        "stale": 22,
+        "stale": 0,
         "corrections": 108,
-        "clean_hits": 436,
+        "clean_hits": 458,
         "violations": 0
       }
     }
@@ -604,19 +604,19 @@
         "total": 216,
         "unknown": 0,
         "rejected": 0,
-        "stale": 44,
+        "stale": 0,
         "corrections": 216,
-        "clean_hits": 19,
+        "clean_hits": 63,
         "violations": 0
       },
       "structured": {
-        "hits": 63,
+        "hits": 216,
         "total": 216,
         "unknown": 0,
         "rejected": 0,
-        "stale": 44,
+        "stale": 0,
         "corrections": 216,
-        "clean_hits": 19,
+        "clean_hits": 216,
         "violations": 0
       },
       "lexical": {
@@ -624,9 +624,9 @@
         "total": 216,
         "unknown": 0,
         "rejected": 0,
-        "stale": 94,
+        "stale": 0,
         "corrections": 216,
-        "clean_hits": 122,
+        "clean_hits": 216,
         "violations": 0
       },
       "combined": {
@@ -634,9 +634,9 @@
         "total": 216,
         "unknown": 0,
         "rejected": 0,
-        "stale": 94,
+        "stale": 0,
         "corrections": 216,
-        "clean_hits": 122,
+        "clean_hits": 216,
         "violations": 0
       }
     },

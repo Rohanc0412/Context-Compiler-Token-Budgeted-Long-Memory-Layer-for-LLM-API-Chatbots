@@ -1,0 +1,52 @@
+{
+  "budget": 512,
+  "code": {
+    "memory_study": "3828ba1f0d08b8e8635abf02f060be0e451024c7cfc3ff63c53692905b4f9ba9",
+    "prepare_memory_eval": "88872ea0e2e6036136e101aa75c6416b30aacb103817b092fe11f2c6b51da548",
+    "report_memory": "b627cc028045ff55d9b106b806687b3bcde92901ff225e29411128c7517af036",
+    "review_answers": "79da960452a1451b215290f3c7826ecd9dc000372a3d375bbd77f39c9322f2ab"
+  },
+  "corpus": "v2",
+  "inference": "All cases once per arm. Alternate order. No interim tuning. Bootstrap by group, 2000 draws. Exact paired test.",
+  "manifest": {
+    "groups": {
+      "controlled/dev": 120,
+      "controlled/test": 120,
+      "real_short/dev": 223,
+      "real_short/test": 265
+    },
+    "import_digest": null,
+    "inputs": "d6b77f40192398712b2e5860663051212d4ff3ee7d01f87c331fcb98948de6fb",
+    "labels": "c1aec70633f08ef675adfd9d6da3084aa4fe8807f988f4d54f7b3185e401cdb8",
+    "parent": "d372f6dc52bb33fa489087751a827ba7f34175b56ca84f448ec9aa97a5372a0c",
+    "references": "ca304edb6df10aba3405cd10b8c7b31e75634c1bb240d4bfd28308cfbc8b80a0",
+    "screen": {
+      "ambiguous": 39,
+      "no_signal": 184,
+      "reference_signal": 265
+    },
+    "seed": 2718
+  },
+  "methods": [
+    "recent",
+    "adaptive_v2"
+  ],
+  "mode": "model-only",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "n": 385,
+  "order": "cc625a257782bdee0171eba300434e04bdf742aaf350294d004cc3ea8b29c484",
+  "output": 192,
+  "primary": "real_short",
+  "primary_metric": "Paired independent primary reviewer pass. Unjudgeable excluded with count. Trial errors fail. No promotion without complete review.",
+  "run": "frozen-v2",
+  "screen": "Predeclared reference signal, no human screening",
+  "secondary": "Fictional phrase checks and reference overlap are diagnostic only.",
+  "seed": 2718,
+  "source": "766e9a5d4a4653afbb4252737b8648da4848fbc5c050023cf21d0b687d6c3f47",
+  "thresholds": {
+    "gain": 0.05,
+    "margin": -0.02,
+    "p95_ms": 200,
+    "savings": 0.4
+  }
+}

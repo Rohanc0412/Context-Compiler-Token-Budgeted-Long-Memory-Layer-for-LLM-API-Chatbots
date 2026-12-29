@@ -1,0 +1,109 @@
+#compare {
+  font-size: 13px;
+  color: var(--muted);
+  gap: 6px;
+  padding: 7px 9px;
+}
+#compare:hover { background: var(--tint); color: var(--green); }
+#comparison {
+  width: min(1060px, 96vw);
+  max-width: 96vw;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+#comparison [hidden] { display: none !important; }
+#comparison header { z-index: 1; min-height: 72px; }
+#comparison h2 { margin: 2px 0; }
+.cmpMain { padding: 20px 24px 24px; }
+.cmpToolbar, #cmpPair { display: grid; gap: 16px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.cmpToolbar { grid-template-columns: 2fr 1fr; }
+.cmpToolbar label { font-size: 13px; font-weight: 600; min-width: 0; }
+.cmpToolbar select, #cmpQuestion {
+  width: 100%;
+  display: block;
+  margin-top: 6px;
+  padding: 10px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+#cmpQuestion { resize: vertical; min-height: 64px; background: white; font-size: 15px; }
+#comparison summary { color: var(--green); cursor: pointer; font-weight: 500; padding: 10px 0; }
+#comparison details { font-size: 13px; }
+#comparison details p { white-space: pre-wrap; margin: 4px 0 10px; line-height: 1.6; }
+#cmpHistory div { max-height: 180px; overflow: auto; margin-bottom: 12px; }
+.cmpStart { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.cmpStart button { padding: 10px 16px; flex-shrink: 0; }
+#comparison small, .cmpStart { color: #53645f; font-size: 13px; }
+#cmpCancel { border: 1px solid var(--line); }
+#cmpStatus:not(:empty) {
+  color: #245846;
+  background: var(--tint);
+  font-size: 14px;
+  padding: 12px 16px;
+  margin: 18px 0 14px;
+  border-radius: 10px;
+}
+#cmpStatus.working::before { content: "◌"; margin-right: 8px; }
+#cmpTabs { display: none; }
+#comparison article { border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+#comparison h3 { font-size: 17px; margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#comparison h3 small { font-weight: 400; text-align: right; }
+#cmpPair dl { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; margin: 0; }
+#cmpPair dt { font-size: 12px; color: #53645f; }
+#cmpPair dd { margin: 3px 0; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 14px; }
+.cmpBar { height: 5px; margin: 8px 0 16px; border-radius: 4px; overflow: hidden; background: var(--soft); }
+.cmpBar span { display: block; height: 100%; background: #5c729f; }
+#cmpB .cmpBar span { background: var(--green); }
+#comparison .body { margin: 14px 0; font-size: 16px; }
+#cmpSources { margin-top: 22px; }
+#cmpSources details, #cmpPair details { border-top: 1px solid var(--line); }
+#cmpSources summary span { padding: 3px 8px; margin: 0 6px; font-size: 12px; border-radius: 5px; background: var(--tint); }
+#cmpSources summary .shared { background: var(--soft); color: var(--muted); }
+#cmpSources summary .recent { background: #eef2fb; color: #3c527d; }
+@media (max-width: 550px), (min-width: 1181px) and (max-width: 1300px) {
+  #compare span { display: none; }
+  #compare { padding: 6px; }
+}
+@media (max-width: 710px) {
+  .cmpMain { padding: 14px; }
+  #comparison header { padding: 0 14px; }
+  #cmpPair { display: block; }
+  #cmpTabs { display: flex; background: var(--soft); padding: 4px; margin-bottom: 10px; border-radius: 10px; }
+  #cmpTabs button { flex: 1; padding: 9px 0; font-size: 14px; }
+  #cmpTabs [aria-selected=true] { background: var(--green); color: white; }
+  .cmpToolbar { gap: 8px; grid-template-columns: minmax(0,1fr) 105px; }
+  #comparison article { padding: 12px; }
+  #comparison h3 { font-size: 16px; }
+  .cmpStart { flex-wrap: wrap; }
+  .cmpStart button { width: 100%; }
+}
+@media (max-width: 840px) and (min-width: 711px), (max-width: 370px) {
+  #cmpPair dl { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+.studyLink {
+  display: block;
+  border-radius: 9px;
+  background: var(--tint);
+  color: var(--green);
+  padding: 13px 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.studyLink:hover { text-decoration: underline; }
+
+#comparison :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+#cmpQuestion:focus { border-color: var(--green); }
+@media (max-width: 350px) {
+  #memory span { display: none; }
+  #memory { padding: 6px; }
+}
+
+@media (min-width: 711px) { .cmpToolbar { grid-template-columns: 2fr 1fr 1fr; } }
+@media (max-width: 710px) { .cmpToolbar label:first-child { grid-column: 1 / -1; } }
+.studyLink + .studyLink { margin-top: 8px; }

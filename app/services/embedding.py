@@ -1,6 +1,7 @@
 import hashlib
 import random
 from abc import ABC, abstractmethod
+from functools import lru_cache
 from typing import List, Optional
 
 from app.core.config import get_settings
@@ -40,7 +41,7 @@ class OpenAIEmbeddingProvider(BaseEmbeddingProvider):
     def __init__(self, api_key: str, model: Optional[str] = None):
         import openai
 
-        self.client = openai.OpenAI(api_key=api_key) if hasattr(openai, "OpenAI") else openai
+        self.client = openai.OpenAI(api_key=api_key, timeout=get_settings().provider_timeout, max_retries=0)
         settings = get_settings()
         self.model = model or settings.embedding_model_name
 
@@ -50,8 +51,17 @@ class OpenAIEmbeddingProvider(BaseEmbeddingProvider):
         return list(data.embedding if hasattr(data, "embedding") else data["embedding"])
 
 
+@lru_cache(maxsize=1)
+def local_provider(path):
+    from app.services.local_vectors import LocalVectors
+
+    return LocalVectors(path)
+
+
 def get_embedding_provider() -> BaseEmbeddingProvider:
     settings = get_settings()
+    if settings.local_embedding_path:
+        return local_provider(settings.local_embedding_path)
     if settings.enable_openai_client and settings.openai_api_key:
         return OpenAIEmbeddingProvider(api_key=settings.openai_api_key, model=settings.embedding_model_name)
     return MockEmbeddingProvider()

@@ -1,6 +1,5 @@
 from typing import List
-
-from sqlalchemy.orm import Session
+from uuid import uuid4
 
 from app.core.config import get_settings
 from app.core.telemetry import record_step
@@ -17,15 +16,6 @@ class EventStore:
         self.embedder = get_embedding_provider()
         self.token_counter = WhitespaceTokenCounter()
         self.memory_pipeline = MemoryPipeline()
-
-    def is_memory_enabled(self, db: Session, user_id: str) -> bool:
-        cfg = db.get(models.UserConfig, user_id)
-        if cfg is None:
-            cfg = models.UserConfig(user_id=user_id, enable_memory=True, redaction_enabled=True)
-            db.add(cfg)
-            db.commit()
-            db.refresh(cfg)
-        return cfg.enable_memory
 
     redact = staticmethod(redact)
 
@@ -45,60 +35,54 @@ class EventStore:
             chunks.append(" ".join(current))
         return chunks or [text]
 
-    def chunk_and_embed(self, db: Session, event: models.Event, enable_memory: bool = True) -> None:
-        if not enable_memory:
-            return
-        text_for_embedding = (
-            self.redact(event.text) if self.settings.redact_before_embedding else event.text
-        )
-        chunk_texts = self.chunk_text(text_for_embedding)
-        for idx, chunk_text in enumerate(chunk_texts):
-            token_count = self.token_counter.count(chunk_text)
-            chunk = models.EventChunk(
-                event_id=event.id,
-                chunk_text=chunk_text,
-                chunk_index=idx,
-                token_count=token_count,
-            )
-            db.add(chunk)
-            db.flush()
-            embedding = self.embedder.embed(chunk_text)
-            db.add(
-                models.Embedding(
-                    chunk_id=chunk.chunk_id,
-                    embedding_vector=embedding,
-                    model_name=(
-                        "mock-embedding"
-                        if isinstance(self.embedder, MockEmbeddingProvider)
-                        else self.settings.embedding_model_name
-                    ),
-                )
-            )
-        db.commit()
-
-    def store_event(
-        self,
-        db: Session,
-        user_id: str,
-        session_id: str,
-        role: str,
-        text: str,
-        metadata_json=None,
-    ) -> models.Event:
+    def prepare(self, db, user_id, session_id, role, text, metadata_json=None, *, redact_input=True):
         event = models.Event(
+            id=uuid4(),
             user_id=user_id,
             session_id=session_id,
             role=role,
             text=text,
             metadata_json=metadata_json,
         )
-        db.add(event)
-        db.commit()
-        db.refresh(event)
-        memory_enabled = self.is_memory_enabled(db, user_id)
         with record_step("chunk_and_embed"):
-            self.chunk_and_embed(db, event, enable_memory=memory_enabled)
+            clean = self.redact(text) if redact_input and self.settings.redact_before_embedding else text
+            parts = [(part, self.embedder.embed(part)) for part in self.chunk_text(clean)]
         with record_step("memory_extraction"):
-            if memory_enabled:
-                self.memory_pipeline.run(db, event)
+            candidates = self.memory_pipeline.extract(db, event)
+        return event, parts, candidates
+
+    def persist(self, db, prepared):
+        event, parts, candidates = prepared
+        db.add(event)
+        db.flush()
+        for idx, (part, vector) in enumerate(parts):
+            chunk = models.EventChunk(
+                event_id=event.id,
+                chunk_text=part,
+                chunk_index=idx,
+                token_count=self.token_counter.count(part),
+            )
+            db.add(chunk)
+            db.flush()
+            model = (
+                "mock-embedding"
+                if isinstance(self.embedder, MockEmbeddingProvider)
+                else getattr(self.embedder, "model", self.settings.embedding_model_name)
+            )
+            db.add(models.Embedding(chunk_id=chunk.chunk_id, embedding_vector=vector, model_name=model))
+        db.flush()
+        if candidates:
+            self.memory_pipeline.store(db, event, candidates)
         return event
+
+    def store_event(self, db, user_id, session_id, role, text, metadata_json=None):
+        from app.services.state import lock_owner, preferences
+
+        cfg = preferences(db, user_id)
+        if not cfg.enable_memory:
+            raise ValueError("Memory disabled")
+        prepared = self.prepare(
+            db, user_id, session_id, role, text, metadata_json, redact_input=cfg.redaction_enabled
+        )
+        lock_owner(db, user_id, cfg.epoch)
+        return self.persist(db, prepared)

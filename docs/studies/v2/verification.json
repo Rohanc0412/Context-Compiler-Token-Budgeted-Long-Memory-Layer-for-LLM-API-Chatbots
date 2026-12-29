@@ -1,0 +1,53 @@
+{
+  "browser": [
+    "chat",
+    "compare",
+    "inspector",
+    "blind review (practice only)"
+  ],
+  "checkpoints": {
+    "M10": 146,
+    "M11": 146,
+    "M12": 146,
+    "M6": 129,
+    "M7": 130,
+    "M8": 132,
+    "M9": 142,
+    "baseline": 128
+  },
+  "dependencies": {
+    "broker_recovery": true,
+    "docker": "isolated local PostgreSQL, pgvector and Redis with host Python",
+    "migrations": true
+  },
+  "historical_files": {
+    "local-comparison.html": "7eb4024f9c3142c695eaa25e355323da82e3e6864af1fecb3b5ecc91fd6d8c1d",
+    "local-comparison.json": "4929ae1dce0ee09a2513bcb8bc202129350c0a3264c2973f7c6ed51276952a5c"
+  },
+  "human_reviews": 0,
+  "policy": "current",
+  "preregistered_source": "766e9a5d4a4653afbb4252737b8648da4848fbc5c050023cf21d0b687d6c3f47",
+  "real_long_imports": 0,
+  "scenarios": {
+    "adaptive": 7,
+    "adaptive_v2": 7,
+    "budgets": [
+      256,
+      512,
+      1024,
+      2048,
+      3072
+    ],
+    "current": 7
+  },
+  "sqlite_restart": {
+    "cold_ms": [
+      2212.251799996011,
+      2204.8510001040995,
+      2201.780900009908
+    ],
+    "crash_retry": true,
+    "duplicate_writes": 0,
+    "post_delete_restore": true
+  }
+}

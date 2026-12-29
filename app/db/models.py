@@ -10,6 +10,7 @@ from sqlalchemy import (
     DateTime,
     Float,
     ForeignKey,
+    Index,
     Integer,
     String,
     Text,
@@ -28,6 +29,7 @@ class Event(Base):
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     user_id = Column(String, index=True, nullable=False)
     session_id = Column(String, index=True, nullable=False)
+    visible = Column(Boolean, nullable=False, default=True, server_default="true")
     role = Column(String, nullable=False)  # user or assistant
     text = Column(Text, nullable=False)
     created_at = Column(
@@ -77,6 +79,8 @@ class Memory(Base):
     user_id = Column(String, index=True, nullable=False)
     session_id = Column(String, index=True, nullable=False)
     type = Column(String, nullable=False)  # constraint, preference, decision, task
+    subject = Column(String)
+    canonical_key = Column(String)
     value_json = Column(JSON().with_variant(JSONB, "postgresql"), nullable=False)
     status = Column(String, nullable=False, default="active")
     confidence = Column(Float, nullable=False, default=0.5)
@@ -115,6 +119,9 @@ class PromptTrace(Base):
     request_id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     user_id = Column(String, nullable=False)
     session_id = Column(String, nullable=False)
+    accounting = Column(JSON)
+    messages = Column(JSON)
+    provider_usage = Column(JSON)
     compiled_prompt = Column(Text, nullable=False)
     section_token_counts = Column(JSON().with_variant(JSONB, "postgresql"), nullable=False)
     included_ids = Column(JSON().with_variant(JSONB, "postgresql"), nullable=False)
@@ -145,6 +152,7 @@ class EvalRun(Base):
 class UserConfig(Base):
     __tablename__ = "user_configs"
     user_id = Column(String, primary_key=True)
+    epoch = Column(Integer, nullable=False, default=0, server_default="0")
     enable_memory = Column(Boolean, nullable=False, default=True)
     redaction_enabled = Column(Boolean, nullable=False, default=True)
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
@@ -156,3 +164,35 @@ sqlalchemy_event.listen(
     "before_create",
     DDL("CREATE EXTENSION IF NOT EXISTS vector").execute_if(dialect="postgresql"),
 )
+
+
+Index(
+    "uq_active_memory",
+    Memory.user_id,
+    Memory.session_id,
+    Memory.canonical_key,
+    unique=True,
+    sqlite_where=Memory.status == "active",
+    postgresql_where=Memory.status == "active",
+)
+Index("uq_summary_event", Summary.last_event_id, unique=True)
+
+
+class Receipt(Base):
+    __tablename__ = "receipts"
+    user_id = Column(String, primary_key=True)
+    session_id = Column(String, primary_key=True)
+    operation = Column(String, primary_key=True)
+    key = Column(String(128), primary_key=True)
+    fingerprint = Column(String, nullable=False)
+    result = Column(JSON, nullable=False)
+
+
+class PendingSummary(Base):
+    __tablename__ = "pending_summaries"
+    user_id = Column(String, primary_key=True)
+    session_id = Column(String, primary_key=True)
+    event_id = Column(UUID(as_uuid=True), ForeignKey("events.id"), nullable=False)
+    attempts = Column(Integer, nullable=False, default=0)
+    due = Column(Float, nullable=False)
+    created = Column(Float, nullable=False)

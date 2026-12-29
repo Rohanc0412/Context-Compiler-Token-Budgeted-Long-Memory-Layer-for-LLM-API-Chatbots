@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+A long conversation can exceed the available prompt. Which messages should stay?
+
+00:00:08.000 --> 00:00:16.000
+The first message names the launch. Later messages discuss workshop supplies.
+
+00:00:16.000 --> 00:00:25.000
+Both strategies get 256 input tokens and the same local Qwen model.
+
+00:00:25.000 --> 00:00:36.000
+Compare the replies. Can either one recover the name Periwinkle?
+
+00:00:36.000 --> 00:00:46.000
+Open the evidence. The selection is traceable to an earlier user message.
+
+00:00:46.000 --> 00:00:55.000
+Now change a meeting from Friday in Bristol to Tuesday in York.
+
+00:00:55.000 --> 00:01:05.000
+Inspect both replies. Seeing two different dates can make a correction harder to follow.
+
+00:01:05.000 --> 00:01:16.000
+A limitation appeared in development. V2 kept 72 of 100 previous replies intact. Recent kept 89.
+
+00:01:16.000 --> 00:01:27.000
+Reference overlap measures shared words. Independent judgment is still needed for correctness.
+
+00:01:27.000 --> 00:01:36.000
+These controlled cases test corrections, missing facts and distant recall separately.
+
+00:01:36.000 --> 00:01:46.000
+Queueing adds latency. This is a single-machine load test with short outputs.
+
+00:01:46.000 --> 00:01:55.000
+The current policy stays enabled. Use Compare to inspect v2 without saving either reply.
+

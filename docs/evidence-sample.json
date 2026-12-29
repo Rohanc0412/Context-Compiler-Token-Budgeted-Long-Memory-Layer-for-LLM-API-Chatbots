@@ -6,12 +6,12 @@
         "combined": {
           "contains_expected": true,
           "contains_stale": null,
-          "input_count": 123
+          "input_count": 115
         },
         "lexical": {
           "contains_expected": false,
           "contains_stale": null,
-          "input_count": 128
+          "input_count": 107
         },
         "measure": "prompt_evidence",
         "recent": {
@@ -110,12 +110,12 @@
         "combined": {
           "contains_expected": true,
           "contains_stale": false,
-          "input_count": 124
+          "input_count": 116
         },
         "lexical": {
           "contains_expected": false,
           "contains_stale": false,
-          "input_count": 125
+          "input_count": 108
         },
         "measure": "prompt_evidence",
         "recent": {
@@ -141,12 +141,12 @@
         "combined": {
           "contains_expected": true,
           "contains_stale": null,
-          "input_count": 123
+          "input_count": 115
         },
         "lexical": {
           "contains_expected": false,
           "contains_stale": null,
-          "input_count": 128
+          "input_count": 107
         },
         "measure": "prompt_evidence",
         "recent": {
@@ -245,12 +245,12 @@
         "combined": {
           "contains_expected": true,
           "contains_stale": false,
-          "input_count": 124
+          "input_count": 116
         },
         "lexical": {
           "contains_expected": false,
           "contains_stale": false,
-          "input_count": 125
+          "input_count": 108
         },
         "measure": "prompt_evidence",
         "recent": {
@@ -276,12 +276,12 @@
         "combined": {
           "contains_expected": true,
           "contains_stale": null,
-          "input_count": 123
+          "input_count": 115
         },
         "lexical": {
           "contains_expected": false,
           "contains_stale": null,
-          "input_count": 128
+          "input_count": 107
         },
         "measure": "prompt_evidence",
         "recent": {
@@ -380,12 +380,12 @@
         "combined": {
           "contains_expected": true,
           "contains_stale": false,
-          "input_count": 124
+          "input_count": 116
         },
         "lexical": {
           "contains_expected": false,
           "contains_stale": false,
-          "input_count": 125
+          "input_count": 108
         },
         "measure": "prompt_evidence",
         "recent": {

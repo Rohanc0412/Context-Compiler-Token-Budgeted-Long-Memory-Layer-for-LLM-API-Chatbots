@@ -1,0 +1,10 @@
+{
+  "cold_ms": [
+    2212.251799996011,
+    2204.8510001040995,
+    2201.780900009908
+  ],
+  "crash_retry": true,
+  "duplicate_writes": 0,
+  "post_delete_restore": true
+}
