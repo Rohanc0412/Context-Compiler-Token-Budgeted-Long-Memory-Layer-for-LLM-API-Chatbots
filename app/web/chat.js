@@ -363,14 +363,14 @@ function renderInspector() {
   detail.replaceChildren();
   const total = (names) => names.reduce((sum, k) => sum + (s[k] || 0), 0);
   for (const [label, n, color] of [
-    ["Instructions", total(["system_and_policy", "developer_rules"]), "#78a7ae"],
-    ["Conversation", total(["recent_transcript", "current_user_message"]), "#08795f"],
+    ["Instructions", total(["system_and_policy", "developer_rules"]), "var(--instructions)"],
+    ["Conversation", total(["recent_transcript", "current_user_message"]), "var(--accent)"],
     [
       "Memory & retrieval",
       total(["retrieved_memories", "active_constraints", "preferences", "task_state", "rolling_summary"]),
-      "#d69f4c",
+      "var(--retrieval)",
     ],
-    ["Remaining", max - used, "#dce8e2"],
+    ["Remaining", max - used, "var(--remaining)"],
   ]) {
     const line = el("div", null, "line"),
       dot = el("i");

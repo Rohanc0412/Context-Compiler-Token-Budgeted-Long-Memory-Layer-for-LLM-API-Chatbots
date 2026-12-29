@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="/assets/mark.svg" />
     <title>Context Compiler · Local chat</title>
+    <script src="/assets/theme.js"></script>
     <link href="/assets/style.css" rel="stylesheet" />
     <link href="/assets/compare.css" rel="stylesheet" />
     <script src="/assets/chat.js" defer></script>
@@ -127,47 +128,56 @@
           <button id="toggle" aria-label="Toggle context inspector" title="Context inspector">
             <svg><use href="#panel" /></svg><span>Context</span>
           </button>
+          <button id="theme" class="icon" type="button" aria-label="Switch to dark mode">
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z" />
+            </svg>
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+            </svg>
+          </button>
         </header>
         <section id="feed" aria-label="Conversation">
           <div id="welcome">
             <svg id="illustration" viewBox="0 0 310 152" aria-hidden="true">
               <defs>
                 <linearGradient id="glass" x2="1" y2="1">
-                  <stop stop-color="#f3fffc" />
-                  <stop offset="1" stop-color="#9ae2c7" />
+                  <stop stop-color="color-mix(in srgb, var(--accent) 8%, var(--paper))" />
+                  <stop offset="1" stop-color="color-mix(in srgb, var(--accent) 33%, var(--paper))" />
                 </linearGradient>
                 <linearGradient id="base" x2="1" y2="1">
-                  <stop stop-color="#48bc9c" />
-                  <stop offset="1" stop-color="#007259" />
+                  <stop stop-color="color-mix(in srgb, var(--accent) 62%, var(--paper))" />
+                  <stop offset="1" stop-color="var(--accent)" />
                 </linearGradient>
                 <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse">
-                  <circle cx="2" cy="2" r="1" fill="#78b2a1" opacity=".46" />
+                  <circle cx="2" cy="2" r="1" fill="color-mix(in srgb, var(--accent) 48%, var(--paper))" opacity=".46" />
                 </pattern>
                 <radialGradient id="glow">
-                  <stop stop-color="#beeadd" />
-                  <stop offset="1" stop-color="#d6f1e9" stop-opacity="0" />
+                  <stop stop-color="color-mix(in srgb, var(--accent) 27%, var(--paper))" />
+                  <stop offset="1" stop-color="color-mix(in srgb, var(--accent) 13%, var(--paper))" stop-opacity="0" />
                 </radialGradient>
               </defs>
               <ellipse cx="155" cy="83" rx="154" ry="72" fill="url(#glow)" />
               <ellipse cx="155" cy="81" rx="137" ry="61" fill="url(#dots)" />
               <g stroke-linejoin="round" stroke-width="1.4">
-                <path d="m89 94 66-33 66 33-66 34z" fill="url(#base)" stroke="#04765d" />
-                <path d="m89 94 66 34 66-34v7l-66 35-66-35z" fill="#02624e" stroke="#025440" />
-                <path d="m89 72 66-33 66 33-66 34z" fill="#62c4a6" stroke="#126752" />
-                <path d="m89 72 66 34 66-34v7l-66 35-66-35z" fill="#2d9879" stroke="#136b55" />
-                <path d="m89 50 66-33 66 33-66 34z" fill="url(#glass)" stroke="#177961" />
-                <path d="m89 50 66 34 66-34v7l-66 35-66-35z" fill="#8cd3bd" stroke="#146d59" />
+                <path d="m89 94 66-33 66 33-66 34z" fill="url(#base)" stroke="var(--accent)" />
+                <path d="m89 94 66 34 66-34v7l-66 35-66-35z" fill="color-mix(in srgb, var(--accent), var(--on-accent) 19%)" stroke="color-mix(in srgb, var(--accent), var(--on-accent) 31%)" />
+                <path d="m89 72 66-33 66 33-66 34z" fill="color-mix(in srgb, var(--accent) 52%, var(--paper))" stroke="color-mix(in srgb, var(--accent), var(--on-accent) 10%)" />
+                <path d="m89 72 66 34 66-34v7l-66 35-66-35z" fill="color-mix(in srgb, var(--accent) 82%, var(--paper))" stroke="color-mix(in srgb, var(--accent), var(--on-accent) 8%)" />
+                <path d="m89 50 66-33 66 33-66 34z" fill="url(#glass)" stroke="color-mix(in srgb, var(--accent) 97%, var(--paper))" />
+                <path d="m89 50 66 34 66-34v7l-66 35-66-35z" fill="color-mix(in srgb, var(--accent) 39%, var(--paper))" stroke="color-mix(in srgb, var(--accent), var(--on-accent) 5%)" />
                 <path
                   d="m125 51 31-16m-20 22 32-16m-20 22 23-12"
-                  stroke="#13916f"
+                  stroke="color-mix(in srgb, var(--accent) 84%, var(--paper))"
                   stroke-width="3.5"
                   stroke-linecap="round"
                 />
-                <path d="M86 72H49m175 0h34M155 137v10" stroke="#168c70" stroke-dasharray="3 4" />
-                <g fill="#038568">
+                <path d="M86 72H49m175 0h34M155 137v10" stroke="color-mix(in srgb, var(--accent) 91%, var(--paper))" stroke-dasharray="3 4" />
+                <g fill="color-mix(in srgb, var(--accent) 94%, var(--paper))">
                   <circle cx="47" cy="72" r="3" />
                   <circle cx="261" cy="72" r="3" />
-                  <path d="M73 29v14m-7-7h14m154 66v16m-8-8h16" stroke="#038568" stroke-width="2" />
+                  <path d="M73 29v14m-7-7h14m154 66v16m-8-8h16" stroke="color-mix(in srgb, var(--accent) 94%, var(--paper))" stroke-width="2" />
                 </g>
               </g>
             </svg>

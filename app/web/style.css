@@ -2,13 +2,29 @@
   box-sizing: border-box;
 }
 :root {
+  /* Ink */
+  color-scheme: light;
   --paper: #fff;
-  --soft: #f6f8f7;
-  --ink: #192d28;
-  --muted: #64746f;
-  --line: #dfe6e3;
-  --green: #08795f;
-  --tint: #e6f5ee;
+  --soft: #f4f4f3;
+  --panel: #fafafa;
+  --field: #fff;
+  --ink: #151515;
+  --muted: #5f5f5e;
+  --line: #dfdfde;
+  --accent: #242424;
+  --on-accent: #fff;
+  --tint: #ebebea;
+  --danger: #a42e25;
+  --danger-bg: #fff0ed;
+  --warning: #80471e;
+  --warning-bg: #fff0e1;
+  --highlight: #fff6d6;
+  --recent: #465d88;
+  --recent-bg: #eef2fb;
+  --instructions: #648f96;
+  --retrieval: #b77f31;
+  --remaining: #8b8b90;
+  --shadow: color-mix(in srgb, var(--ink) 5%, transparent);
   --serif: Georgia, "Times New Roman", serif;
   font:
     14px/1.5 "Segoe UI",
@@ -16,6 +32,34 @@
     sans-serif;
   color: var(--ink);
   background: var(--paper);
+}
+:root[data-theme="dark"] {
+  /* Graphite */
+  color-scheme: dark;
+  --paper: #1b1b1d;
+  --soft: #141416;
+  --panel: #181819;
+  --field: #242426;
+  --ink: #f4f4f4;
+  --muted: #b1b1b6;
+  --line: #39393d;
+  --accent: #e2e2e6;
+  --on-accent: #17171a;
+  --tint: #323236;
+  --danger: #ffb4ab;
+  --danger-bg: #442421;
+  --warning: #f4c694;
+  --warning-bg: #402d1d;
+  --highlight: #493e21;
+  --recent: #b2c7f2;
+  --recent-bg: #263049;
+  --instructions: #78a7ae;
+  --retrieval: #d69f4c;
+  --remaining: #717177;
+}
+:root:not([data-theme="dark"]) #theme .sun,
+:root[data-theme="dark"] #theme .moon {
+  display: none;
 }
 body,
 h1,
@@ -51,8 +95,12 @@ button {
     background 0.15s,
     color 0.15s;
 }
+.switching-theme button,
+.switching-theme .turn {
+  transition: none;
+}
 button:hover {
-  background: #eaf0ec;
+  background: var(--tint);
 }
 button:active {
   transform: translateY(1px);
@@ -63,7 +111,7 @@ select:disabled {
   pointer-events: none;
 }
 :focus-visible {
-  outline: 3px solid #47b59b;
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 input:focus,
@@ -114,7 +162,7 @@ main {
   min-height: 0;
 }
 #nav {
-  background: #f4f7f5;
+  background: var(--soft);
   border-right: 1px solid var(--line);
   padding: 0 16px;
 }
@@ -133,7 +181,7 @@ header {
   white-space: nowrap;
 }
 .brand svg {
-  color: var(--green);
+  color: var(--accent);
   width: 28px;
   height: 28px;
 }
@@ -145,18 +193,18 @@ dialog header button {
 }
 .primary,
 #send {
-  color: white;
-  background: var(--green);
+  color: var(--on-accent);
+  background: var(--accent);
 }
 .primary:hover,
 #send:hover {
-  background: #065f4c;
+  background: color-mix(in srgb, var(--accent) 85%, var(--ink));
 }
 #new {
   justify-content: flex-start;
   padding: 11px 14px;
   margin: 9px 0 12px;
-  box-shadow: 0 2px 4px #0333220d;
+  box-shadow: 0 2px 4px var(--shadow);
 }
 #searchBox {
   display: flex;
@@ -167,8 +215,8 @@ dialog header button {
   border-radius: 8px;
 }
 #searchBox:focus-within {
-  box-shadow: 0 0 0 1px var(--green);
-  background: white;
+  box-shadow: 0 0 0 1px var(--accent);
+  background: var(--field);
 }
 #filter {
   min-width: 0;
@@ -183,10 +231,10 @@ kbd {
     11px "Segoe UI",
     sans-serif;
   white-space: nowrap;
-  border: 1px solid #d9e1dc;
+  border: 1px solid var(--line);
   padding: 1px 4px;
   border-radius: 4px;
-  color: #697971;
+  color: var(--muted);
 }
 .eyebrow {
   display: flex;
@@ -196,7 +244,7 @@ kbd {
   font-weight: 650;
   letter-spacing: 1.15px;
   text-transform: uppercase;
-  color: #61706c;
+  color: var(--muted);
 }
 #nav .eyebrow {
   margin: 28px 8px 10px;
@@ -225,8 +273,8 @@ kbd {
   text-overflow: ellipsis;
 }
 #sessions button.active {
-  background: #dfeee7;
-  color: #075d4c;
+  background: var(--tint);
+  color: var(--accent);
   font-weight: 600;
 }
 .sideFoot {
@@ -255,26 +303,26 @@ kbd {
   height: 7px;
   width: 7px;
   border-radius: 50%;
-  background: #13986a;
-  box-shadow: 0 0 0 2px #d5efe0;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--tint);
 }
 .badge,
 .avatar {
   display: grid;
   place-items: center;
   background: var(--tint);
-  color: var(--green);
+  color: var(--accent);
   width: 35px;
   height: 35px;
   border-radius: 10px;
 }
 .model .badge {
-  background: white;
+  background: var(--field);
   border: 1px solid var(--line);
 }
 .bar {
   padding: 0 25px;
-  border-bottom: 1px solid #e8eeea;
+  border-bottom: 1px solid var(--line);
   gap: 6px;
 }
 .bar h1 {
@@ -290,12 +338,12 @@ kbd {
 }
 #toggle {
   font-size: 13px;
-  color: var(--green);
-  background: #edf7f3;
+  color: var(--accent);
+  background: var(--tint);
   padding: 6px 11px;
 }
 #toggle:hover {
-  background: #d9efe6;
+  background: var(--line);
 }
 .fold #toggle {
   background: var(--soft);
@@ -303,8 +351,8 @@ kbd {
 }
 #delete:hover,
 .danger {
-  color: #b34133;
-  background: #fff0ea;
+  color: var(--danger);
+  background: var(--danger-bg);
 }
 #feed {
   flex: 1;
@@ -344,23 +392,23 @@ kbd {
 }
 #starters button {
   border: 1px solid var(--line);
-  background: white;
+  background: var(--field);
   padding: 12px;
   font-size: 13px;
-  box-shadow: 0 2px 5px #12332705;
+  box-shadow: 0 2px 5px var(--shadow);
   gap: 7px;
 }
 #starters button:hover {
-  background: #f2fcf7;
-  border-color: #80bba9;
+  background: var(--tint);
+  border-color: var(--accent);
 }
 #starters svg {
-  color: var(--green);
+  color: var(--accent);
   width: 16px !important;
 }
 #starters svg:last-child {
   width: 13px !important;
-  color: #79958b;
+  color: var(--muted);
 }
 footer,
 #messages {
@@ -372,17 +420,17 @@ footer {
   padding-bottom: 17px;
 }
 #composer {
-  background: white;
-  border: 1px solid #cbd9d2;
+  background: var(--field);
+  border: 1px solid color-mix(in srgb, var(--line) 77%, var(--muted));
   border-radius: 19px;
   padding: 14px 15px 12px;
   box-shadow:
-    0 3px 14px #153f3010,
-    0 1px 2px #143b2d08;
+    0 3px 14px var(--shadow),
+    0 1px 2px var(--shadow);
 }
 #composer:focus-within {
-  border-color: #70ae9c;
-  box-shadow: 0 3px 20px #08442e12;
+  border-color: var(--accent);
+  box-shadow: 0 3px 20px var(--shadow);
 }
 #message {
   display: block;
@@ -396,7 +444,7 @@ footer {
   line-height: 1.55;
 }
 #message::placeholder {
-  color: #788681;
+  color: var(--muted);
 }
 .controls {
   display: flex;
@@ -417,14 +465,14 @@ footer {
 }
 #memory[aria-checked="true"] {
   background: var(--tint);
-  color: #09644f;
+  color: var(--accent);
 }
 #memory[aria-checked="false"] {
-  background: #fff0e1;
-  color: #8d4d20;
+  background: var(--warning-bg);
+  color: var(--warning);
 }
 #budgetLabel {
-  color: #52665e;
+  color: var(--muted);
   padding-left: 4px;
 }
 #budget {
@@ -459,14 +507,14 @@ footer {
   transition: background 0.4s;
 }
 .turn.highlight {
-  background: #fff6d6;
+  background: var(--highlight);
 }
 .user {
   margin-left: auto;
   width: fit-content;
   max-width: 87%;
   padding: 12px 17px;
-  background: #edf3ef;
+  background: var(--tint);
   border-radius: 17px 17px 3px 17px;
 }
 .body {
@@ -477,7 +525,7 @@ footer {
 }
 .body code {
   padding: 2px 5px;
-  background: #eff3f1;
+  background: var(--soft);
   border-radius: 4px;
   font-size: 13px;
 }
@@ -485,7 +533,7 @@ footer {
 dialog pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  background: #f0f5f2;
+  background: var(--soft);
   border-radius: 10px;
   line-height: 1.6;
   padding: 14px;
@@ -527,15 +575,15 @@ dialog pre {
   width: 15px !important;
 }
 #alert {
-  color: #903820;
-  background: #fff2eb;
+  color: var(--danger);
+  background: var(--danger-bg);
   padding: 9px 12px;
   border-radius: 10px;
   margin: 8px 0;
 }
 #inspector {
   border-left: 1px solid var(--line);
-  background: #fbfcfb;
+  background: var(--panel);
 }
 #inspector header {
   padding: 0 19px 0 23px;
@@ -561,12 +609,12 @@ dialog pre {
 .ring > svg {
   display: block;
   fill: none;
-  stroke: #e3ede8;
+  stroke: var(--line);
   stroke-width: 9;
   transform: rotate(-90deg);
 }
 #arc {
-  stroke: #098265;
+  stroke: var(--accent);
   transition: stroke-dasharray 0.35s;
 }
 .ring > div {
@@ -590,7 +638,7 @@ dialog pre {
   align-items: center;
   gap: 9px;
   margin: 9px 0;
-  color: #50605b;
+  color: var(--muted);
 }
 .line i {
   width: 8px;
@@ -608,16 +656,16 @@ dialog pre {
   width: 100%;
   margin-top: 8px;
   font-size: 13px;
-  color: var(--green);
+  color: var(--accent);
 }
 #trace svg {
   width: 14px !important;
 }
 .count {
   font-size: 11px;
-  color: #4b6459;
+  color: var(--accent);
   border-radius: 10px;
-  background: #e9efeb;
+  background: var(--tint);
   padding: 1px 7px;
 }
 #insides .empty {
@@ -632,7 +680,7 @@ dialog pre {
   font-size: 13px;
   margin-top: 10px;
   border: 1px solid var(--line);
-  background: white;
+  background: var(--field);
   padding: 10px 12px;
   font-weight: 400;
 }
@@ -640,7 +688,7 @@ dialog pre {
 .source small {
   display: block;
   font-size: 11px;
-  color: var(--green);
+  color: var(--accent);
   font-weight: 600;
   letter-spacing: 0.3px;
   margin-bottom: 3px;
@@ -652,28 +700,29 @@ dialog pre {
   bottom: 24px;
   transform: translateX(-50%);
   padding: 10px 18px;
-  background: #163e34;
-  color: white;
+  background: var(--accent);
+  color: var(--on-accent);
   border-radius: 10px;
   z-index: 9;
 }
 dialog {
+  background: var(--paper);
   border: none;
   border-radius: 20px;
-  box-shadow: 0 20px 100px #102a242f;
+  box-shadow: 0 20px 100px #0003;
   width: min(650px, 94vw);
   padding: 0;
   color: inherit;
   max-height: 88dvh;
 }
 dialog::backdrop {
-  background: #142e275e;
+  background: #1313195e;
   backdrop-filter: blur(3px);
 }
 dialog header {
   padding: 0 23px;
   border-bottom: 1px solid var(--line);
-  background: white;
+  background: var(--field);
   position: sticky;
   top: 0;
 }
@@ -685,7 +734,7 @@ dialog h2 {
   padding: 22px 25px 26px;
 }
 #content p {
-  color: #4d625a;
+  color: var(--muted);
   line-height: 1.65;
   margin: 0 0 13px;
 }
@@ -718,12 +767,12 @@ td {
   display: none;
 }
 .pending {
-  color: var(--muted);
+  color: var(--ink);
   animation: pulse 1s ease-in-out infinite alternate;
 }
 @keyframes pulse {
   to {
-    opacity: 0.4;
+    color: var(--muted);
   }
 }
 @media (max-width: 1180px) {
@@ -747,7 +796,7 @@ td {
     display: block;
     position: fixed;
     inset: 0;
-    background: #0c2b2244;
+    background: #13131950;
     z-index: 4;
     border-radius: 0;
   }
