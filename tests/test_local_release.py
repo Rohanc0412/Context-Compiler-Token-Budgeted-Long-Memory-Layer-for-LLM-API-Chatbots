@@ -11,12 +11,20 @@ def test_no_live_db(tmp_path):
             pass
 
 
-def test_doctor_bad_asset(tmp_path):
+def test_doctor_missing_package(tmp_path, monkeypatch):
+    monkeypatch.setattr("scripts.doctor.find_spec", lambda name: name != "llama_cpp")
+    with pytest.raises(ValueError, match="^Missing packages llama_cpp$"):
+        check(0, tmp_path / "missing", tmp_path)
+
+
+def test_doctor_bad_asset(tmp_path, monkeypatch):
+    # Exercise the real file checks even when optional chat packages aren't installed.
+    monkeypatch.setattr("scripts.doctor.find_spec", lambda name: True)
     path = tmp_path / "missing"
-    with pytest.raises(ValueError, match="missing"):
+    with pytest.raises(ValueError, match="Local Qwen model missing"):
         check(0, path, tmp_path)
     path.write_bytes(b"invalid")
-    with pytest.raises(ValueError, match="checksum"):
+    with pytest.raises(ValueError, match="Model or tokenizer checksum differs"):
         check(0, path, tmp_path)
 
 
