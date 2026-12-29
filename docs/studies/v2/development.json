@@ -1,0 +1,692 @@
+{
+  "256": {
+    "adaptive": {
+      "compile_ms": {
+        "mean": 14.561993333333334,
+        "median": 12.6685,
+        "n": 120,
+        "p95": 25.1078
+      },
+      "evidence": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 100,
+        "p95": 1.0
+      },
+      "input": {
+        "mean": 180.25,
+        "median": 159.0,
+        "n": 120,
+        "p95": 254
+      },
+      "last_reply": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 20,
+        "p95": null
+      },
+      "ok": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 120,
+        "p95": true
+      },
+      "stale": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 40,
+        "p95": null
+      }
+    },
+    "adaptive_v2": {
+      "compile_ms": {
+        "mean": 14.89471,
+        "median": 15.7886,
+        "n": 120,
+        "p95": 24.613200000000003
+      },
+      "evidence": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 100,
+        "p95": 1.0
+      },
+      "input": {
+        "mean": 183.375,
+        "median": 205.5,
+        "n": 120,
+        "p95": 254
+      },
+      "last_reply": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 20,
+        "p95": null
+      },
+      "ok": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 120,
+        "p95": true
+      },
+      "stale": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 40,
+        "p95": null
+      }
+    },
+    "no_routing": {
+      "compile_ms": {
+        "mean": 18.480411666666665,
+        "median": 17.295299999999997,
+        "n": 120,
+        "p95": 26.1853
+      },
+      "evidence": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 100,
+        "p95": 1.0
+      },
+      "input": {
+        "mean": 219.88333333333333,
+        "median": 232.0,
+        "n": 120,
+        "p95": 255
+      },
+      "last_reply": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 20,
+        "p95": null
+      },
+      "ok": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 120,
+        "p95": true
+      },
+      "stale": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 40,
+        "p95": null
+      }
+    },
+    "recent": {
+      "compile_ms": {
+        "mean": 16.3940725,
+        "median": 17.2197,
+        "n": 120,
+        "p95": 20.855400000000003
+      },
+      "evidence": {
+        "mean": 0.6,
+        "median": 1.0,
+        "n": 100,
+        "p95": 1.0
+      },
+      "input": {
+        "mean": 237.86666666666667,
+        "median": 244.0,
+        "n": 120,
+        "p95": 255
+      },
+      "last_reply": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 20,
+        "p95": null
+      },
+      "ok": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 120,
+        "p95": true
+      },
+      "stale": {
+        "mean": 0.625,
+        "median": 1.0,
+        "n": 40,
+        "p95": null
+      }
+    },
+    "recent_first": {
+      "compile_ms": {
+        "mean": 14.9190675,
+        "median": 15.687549999999998,
+        "n": 120,
+        "p95": 24.2557
+      },
+      "evidence": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 100,
+        "p95": 1.0
+      },
+      "input": {
+        "mean": 184.20833333333334,
+        "median": 205.5,
+        "n": 120,
+        "p95": 254
+      },
+      "last_reply": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 20,
+        "p95": null
+      },
+      "ok": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 120,
+        "p95": true
+      },
+      "stale": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 40,
+        "p95": null
+      }
+    },
+    "whole_only": {
+      "compile_ms": {
+        "mean": 14.857003333333333,
+        "median": 15.723099999999999,
+        "n": 120,
+        "p95": 24.0453
+      },
+      "evidence": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 100,
+        "p95": 1.0
+      },
+      "input": {
+        "mean": 183.375,
+        "median": 205.5,
+        "n": 120,
+        "p95": 254
+      },
+      "last_reply": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 20,
+        "p95": null
+      },
+      "ok": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 120,
+        "p95": true
+      },
+      "stale": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 40,
+        "p95": null
+      }
+    }
+  },
+  "512": {
+    "adaptive": {
+      "compile_ms": {
+        "mean": 15.584346666666667,
+        "median": 12.90265,
+        "n": 120,
+        "p95": 28.4723
+      },
+      "evidence": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 100,
+        "p95": 1.0
+      },
+      "input": {
+        "mean": 195.71666666666667,
+        "median": 159.0,
+        "n": 120,
+        "p95": 312
+      },
+      "last_reply": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 20,
+        "p95": null
+      },
+      "ok": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 120,
+        "p95": true
+      },
+      "stale": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 40,
+        "p95": null
+      }
+    },
+    "adaptive_v2": {
+      "compile_ms": {
+        "mean": 15.740191666666668,
+        "median": 15.31815,
+        "n": 120,
+        "p95": 25.282500000000002
+      },
+      "evidence": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 100,
+        "p95": 1.0
+      },
+      "input": {
+        "mean": 199.00833333333333,
+        "median": 205.5,
+        "n": 120,
+        "p95": 302
+      },
+      "last_reply": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 20,
+        "p95": null
+      },
+      "ok": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 120,
+        "p95": true
+      },
+      "stale": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 40,
+        "p95": null
+      }
+    },
+    "no_routing": {
+      "compile_ms": {
+        "mean": 19.67552,
+        "median": 18.67455,
+        "n": 120,
+        "p95": 28.4338
+      },
+      "evidence": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 100,
+        "p95": 1.0
+      },
+      "input": {
+        "mean": 244.05,
+        "median": 238.5,
+        "n": 120,
+        "p95": 324
+      },
+      "last_reply": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 20,
+        "p95": null
+      },
+      "ok": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 120,
+        "p95": true
+      },
+      "stale": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 40,
+        "p95": null
+      }
+    },
+    "recent": {
+      "compile_ms": {
+        "mean": 23.852138333333336,
+        "median": 26.414050000000003,
+        "n": 120,
+        "p95": 32.082
+      },
+      "evidence": {
+        "mean": 0.76,
+        "median": 1.0,
+        "n": 100,
+        "p95": 1.0
+      },
+      "input": {
+        "mean": 415.8666666666667,
+        "median": 481.5,
+        "n": 120,
+        "p95": 511
+      },
+      "last_reply": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 20,
+        "p95": null
+      },
+      "ok": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 120,
+        "p95": true
+      },
+      "stale": {
+        "mean": 0.75,
+        "median": 1.0,
+        "n": 40,
+        "p95": null
+      }
+    },
+    "recent_first": {
+      "compile_ms": {
+        "mean": 15.990445,
+        "median": 15.4834,
+        "n": 120,
+        "p95": 26.8246
+      },
+      "evidence": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 100,
+        "p95": 1.0
+      },
+      "input": {
+        "mean": 199.675,
+        "median": 205.5,
+        "n": 120,
+        "p95": 312
+      },
+      "last_reply": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 20,
+        "p95": null
+      },
+      "ok": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 120,
+        "p95": true
+      },
+      "stale": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 40,
+        "p95": null
+      }
+    },
+    "whole_only": {
+      "compile_ms": {
+        "mean": 15.703602499999999,
+        "median": 15.354800000000001,
+        "n": 120,
+        "p95": 25.559
+      },
+      "evidence": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 100,
+        "p95": 1.0
+      },
+      "input": {
+        "mean": 199.00833333333333,
+        "median": 205.5,
+        "n": 120,
+        "p95": 302
+      },
+      "last_reply": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 20,
+        "p95": null
+      },
+      "ok": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 120,
+        "p95": true
+      },
+      "stale": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 40,
+        "p95": null
+      }
+    }
+  },
+  "1024": {
+    "adaptive": {
+      "compile_ms": {
+        "mean": 15.316889166666666,
+        "median": 14.003,
+        "n": 120,
+        "p95": 26.827299999999997
+      },
+      "evidence": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 100,
+        "p95": 1.0
+      },
+      "input": {
+        "mean": 195.71666666666667,
+        "median": 159.0,
+        "n": 120,
+        "p95": 312
+      },
+      "last_reply": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 20,
+        "p95": null
+      },
+      "ok": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 120,
+        "p95": true
+      },
+      "stale": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 40,
+        "p95": null
+      }
+    },
+    "adaptive_v2": {
+      "compile_ms": {
+        "mean": 15.5418025,
+        "median": 16.25745,
+        "n": 120,
+        "p95": 25.389899999999997
+      },
+      "evidence": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 100,
+        "p95": 1.0
+      },
+      "input": {
+        "mean": 199.00833333333333,
+        "median": 205.5,
+        "n": 120,
+        "p95": 302
+      },
+      "last_reply": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 20,
+        "p95": null
+      },
+      "ok": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 120,
+        "p95": true
+      },
+      "stale": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 40,
+        "p95": null
+      }
+    },
+    "no_routing": {
+      "compile_ms": {
+        "mean": 19.897219166666666,
+        "median": 19.5605,
+        "n": 120,
+        "p95": 29.185299999999998
+      },
+      "evidence": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 100,
+        "p95": 1.0
+      },
+      "input": {
+        "mean": 244.05,
+        "median": 238.5,
+        "n": 120,
+        "p95": 324
+      },
+      "last_reply": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 20,
+        "p95": null
+      },
+      "ok": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 120,
+        "p95": true
+      },
+      "stale": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 40,
+        "p95": null
+      }
+    },
+    "recent": {
+      "compile_ms": {
+        "mean": 33.4554275,
+        "median": 38.4324,
+        "n": 120,
+        "p95": 53.734
+      },
+      "evidence": {
+        "mean": 0.8,
+        "median": 1.0,
+        "n": 100,
+        "p95": 1.0
+      },
+      "input": {
+        "mean": 671.9083333333333,
+        "median": 737.5,
+        "n": 120,
+        "p95": 1022
+      },
+      "last_reply": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 20,
+        "p95": null
+      },
+      "ok": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 120,
+        "p95": true
+      },
+      "stale": {
+        "mean": 0.75,
+        "median": 1.0,
+        "n": 40,
+        "p95": null
+      }
+    },
+    "recent_first": {
+      "compile_ms": {
+        "mean": 15.747826666666667,
+        "median": 16.040399999999998,
+        "n": 120,
+        "p95": 27.273699999999998
+      },
+      "evidence": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 100,
+        "p95": 1.0
+      },
+      "input": {
+        "mean": 199.675,
+        "median": 205.5,
+        "n": 120,
+        "p95": 312
+      },
+      "last_reply": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 20,
+        "p95": null
+      },
+      "ok": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 120,
+        "p95": true
+      },
+      "stale": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 40,
+        "p95": null
+      }
+    },
+    "whole_only": {
+      "compile_ms": {
+        "mean": 15.554987500000001,
+        "median": 16.173099999999998,
+        "n": 120,
+        "p95": 25.407999999999998
+      },
+      "evidence": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 100,
+        "p95": 1.0
+      },
+      "input": {
+        "mean": 199.00833333333333,
+        "median": 205.5,
+        "n": 120,
+        "p95": 302
+      },
+      "last_reply": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 20,
+        "p95": null
+      },
+      "ok": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 120,
+        "p95": true
+      },
+      "stale": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 40,
+        "p95": null
+      }
+    }
+  }
+}

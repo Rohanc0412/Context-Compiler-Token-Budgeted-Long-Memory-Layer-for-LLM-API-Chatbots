@@ -2,6 +2,9 @@
 
 import argparse
 import json
+import subprocess
+import sys
+import uuid
 from pathlib import Path
 
 from scripts.paired import offline, tokenizer
@@ -16,6 +19,20 @@ def build(backend="python"):
         return case.key.split("/")[-1] in ("0", "1")
 
     data = {"cases": {c.key: vars(c) for c in cases() if pick(c)}, "runs": {}}
+    for key, case in data["cases"].items():
+        scenario = next(c for c in cases() if c.key == key)
+        case["history"] = [
+            dict(
+                turn=i + 1,
+                role=role,
+                text=msg,
+                id=str(uuid.uuid5(uuid.NAMESPACE_URL, f"{key}/100/{2 * i + j}")),
+            )
+            for i, turn in enumerate(scenario.dialogue())
+            for j, (role, msg) in enumerate(zip(("user", "assistant"), turn))
+        ]
+    output = subprocess.check_output([sys.executable, "-m", "scripts.demo"], text=True)
+    data["demo"] = json.loads(output)
     with tokenizer(backend) as counter:
         for row in run(counter, lengths=[100], inspect=True, select=pick):
             data["runs"].setdefault(row["budget"], {}).setdefault(row["case"], {})[row["method"]] = row

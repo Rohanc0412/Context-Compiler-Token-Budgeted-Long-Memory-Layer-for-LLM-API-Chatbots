@@ -28,9 +28,12 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: python -m pip install -r requirements.txt
+      - run: python -m pip check
       - run: python -m pip install ruff
       - run: ruff check app scripts tests
       - run: python -m pytest -q
+      - run: python -m alembic upgrade head
+      - run: python -m alembic downgrade 0001_init
       - run: python -m alembic upgrade head
       - run: python -m scripts.postgres_smoke
       - run: python -m scripts.benchmark > evidence.json
@@ -47,3 +50,9 @@ jobs:
           path: |
             evidence.json
             paired.jsonl
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m scripts.compose_smoke

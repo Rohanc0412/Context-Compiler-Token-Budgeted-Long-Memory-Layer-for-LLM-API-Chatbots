@@ -7,3 +7,11 @@ __pycache__
 *.pyc
 *.db
 artifacts
+*.log
+pilot-results.jsonl
+paired.jsonl
+CODEX_PLAN.md
+docs/progress.md
+.local/
+*.gguf
+*.npz

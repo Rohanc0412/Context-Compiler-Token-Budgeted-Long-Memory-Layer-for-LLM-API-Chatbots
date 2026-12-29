@@ -1,0 +1,19 @@
+{
+  "groups": {
+    "controlled/dev": 120,
+    "controlled/test": 120,
+    "real_short/dev": 223,
+    "real_short/test": 265
+  },
+  "import_digest": null,
+  "inputs": "d6b77f40192398712b2e5860663051212d4ff3ee7d01f87c331fcb98948de6fb",
+  "labels": "c1aec70633f08ef675adfd9d6da3084aa4fe8807f988f4d54f7b3185e401cdb8",
+  "parent": "d372f6dc52bb33fa489087751a827ba7f34175b56ca84f448ec9aa97a5372a0c",
+  "references": "ca304edb6df10aba3405cd10b8c7b31e75634c1bb240d4bfd28308cfbc8b80a0",
+  "screen": {
+    "ambiguous": 39,
+    "no_signal": 184,
+    "reference_signal": 265
+  },
+  "seed": 2718
+}

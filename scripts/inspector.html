@@ -14,9 +14,33 @@ aside{background:#173e36;color:#edf7ec;border-radius:12px;padding:18px 22px;marg
 aside p{margin:3px 0}pre{font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 meter{width:100%;height:18px}summary{cursor:pointer;color:#456258}strong{color:#0a755b}
 .miss{color:#a34d1c}footer{margin-top:24px;color:#58706a;font-size:14px}
+
+body{background:#f3f5f2}main{max-width:1180px;margin:auto;padding:38px 32px}
+header{border-bottom:1px solid #becbc4;padding-bottom:18px}h1{font-size:38px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#386254}
+button,a,select,summary{cursor:pointer}button{border:1px solid #bbc9c2;background:white;color:#173e36;border-radius:6px;font:inherit;padding:9px 15px}
+button[aria-pressed=true]{background:#173e36;color:white}
+a{color:#126450;text-decoration:underline;text-underline-offset:3px}
+#log{max-height:380px;overflow-y:auto;padding:8px 16px;background:white;border-radius:10px}
+#log p{margin:6px 0;padding:5px;border-bottom:1px solid #eef0ee}
+#log p:target{background:#fbefc2}
+.links a{display:inline-block;margin:2px 10px 2px 0;font-size:14px}
+h3{font-size:14px;margin:17px 0 6px}
+#demo{background:#173e36;padding:28px 30px;color:#fff;border-radius:14px}
+#demo h2{font-size:28px;letter-spacing:-.025em}
+#demo p{color:#d1e6d7;margin:8px 0}
+#demo article{color:#193c34;padding:20px}#demo section{margin:24px 0 18px}
+#demo article strong{font-size:30px;letter-spacing:-.05em;display:block}
+#demo article{flex-basis:210px}#demo article p{color:#385348}
+#demo .eyebrow{color:#a7e5c8}
+nav{margin:18px 0;gap:12px}select{max-width:100%}label{min-width:0}
+@media(max-width:640px){main{padding:18px 14px}h1{font-size:30px}#demo{padding:18px}article{padding:15px}label{width:100%}}
 </style>
 <main>
 <header><h1>Context Inspector</h1><small>100 turns  /  synthetic data  /  offline</small></header>
+<nav aria-label="View"><button id="compare" aria-pressed="true">Compare prompts</button><button id="replay" aria-pressed="false">API walkthrough</button></nav>
+<div id="demo" hidden></div>
+<div id="inspection">
 <p>Change the budget and compare the evidence that reaches the model.</p>
 <nav>
 <label>Scenario<select id="scenario"></select></label>
@@ -24,21 +48,35 @@ meter{width:100%;height:18px}summary{cursor:pointer;color:#456258}strong{color:#
 <label>Compare recent history with<select id="method"><option value="combined">Keywords + memory</option><option value="lexical">Keywords</option><option value="structured">Structured memory</option></select></label>
 </nav>
 <aside id="story"></aside>
-<section id="cards" aria-live="polite"></section>
-<footer>Each view replays a measured compilation. A hit requires the expected value and its source. No answer was generated. Counts use cl100k_base tokens.</footer>
+<details id="transcript"><summary>Full conversation · 100 turns</summary><div id="log"></div></details>
+<section style="margin-top:18px" id="cards" aria-live="polite"></section>
+<footer>Each view replays a measured compilation. A hit requires the expected value and its source. No answer was generated. Counts use cl100k_base tokens.</footer></div>
 </main>
 <script>
 const data=FIXTURE_DATA;
 const el=id=>document.getElementById(id);
 function add(parent,tag,text){const child=document.createElement(tag);child.textContent=text;parent.append(child);return child}
 for(const [id,c] of Object.entries(data.cases))el('scenario').add(new Option([c.family,c.position,c.paraphrase?'paraphrased':'direct'].join(' / '),id));
-el('scenario').value='2718/location/recent/0';
+el('scenario').value='2718/location/early/0';
 for(const limit of Object.keys(data.runs))el('budget').add(new Option(limit+' tokens',limit));
 el('budget').value='256';
 function draw(){
  const id=el('scenario').value, limit=el('budget').value, method=el('method'), story=el('story'), cards=el('cards');
  const c=data.cases[id], run=data.runs[limit][id];
- story.replaceChildren();cards.replaceChildren();
+ story.replaceChildren();cards.replaceChildren();el('log').replaceChildren();
+ const sources=new Map(c.history.map(e=>[e.id,e]));
+ for(const e of c.history){
+   const line=add(el('log'),'p',e.turn+' · '+e.role+'  /  '+e.text);
+   line.id='event-'+e.id;
+ }
+ function sourceLink(parent,eventId){
+   const e=sources.get(eventId);
+   if(!e)return;
+   const anchor=add(parent,'a','Turn '+e.turn+' · '+e.role);
+   anchor.href='#event-'+eventId;
+   anchor.title=e.text;
+   anchor.onclick=()=>{el('transcript').open=true};
+ }
  if(c.previous)add(story,'p','Turn '+c.target+' / '+c.previous);
  add(story,'p','Turn '+(c.target+1)+' / '+c.fact);
  add(story,'p','Turn '+(c.target+2)+' / '+c.foil);
@@ -47,13 +85,47 @@ function draw(){
  const panel=add(cards,'article','');add(panel,'h2',title);
  const status=add(panel,'strong',row.retained===null?'Unanswerable control':row.retained?'Evidence retained':'Evidence missing');
  if(!row.retained)status.className='miss';if(row.stale)add(panel,'div','Warning: previous value also present').className='miss';
- const meter=add(panel,'meter','');meter.max=Number(limit);meter.value=row.input_count;meter.setAttribute('aria-label','Words used');
+ const meter=add(panel,'meter','');meter.max=Number(limit);meter.value=row.input_count;meter.setAttribute('aria-label','cl100k_base tokens used');
  add(panel,'div',row.input_count+' of '+limit+' tokens  /  '+(limit-row.input_count)+' remaining');
+ add(panel,'h3','Included sources');
+ const links=add(panel,'div','');links.className='links';
+ for(const source of row.sources)sourceLink(links,source);
+ if(!row.sources.length)add(links,'small','No historical source fit.');
  const details=add(panel,'details','');add(details,'summary','Section counts and dropped sources');
- add(details,'pre',JSON.stringify({tokens:row.sections,droppedForBudget:row.dropped},null,2));
+ add(details,'pre',JSON.stringify(row.sections,null,2));
+ for(const [section,ids] of Object.entries(row.dropped)){
+   for(const id of ids){
+    const paragraph=add(details,'p',section.replaceAll('_',' ')+' · '+(row.duplicates.includes(id)?'already in a ranked chunk':row.reasons[section].replaceAll('_',' '))+' / ');
+    for(const source of (row.memory_sources[id]||[id]))sourceLink(paragraph,source);
+   }
+ }
+ add(panel,'h3','Rendered prompt');
  add(panel,'pre',row.prompt);
  }
 }
+const story=el('demo'),d=data.demo;
+add(story,'div','Recorded local run · mock provider · '+d.unit).className='eyebrow';
+add(story,'h2','Can the assistant still find the meeting room?');
+add(story,'p','The user booked '+d.room+', asked to '+d.tasks.join(' and ')+', then switched from tea to '+d.preference+'.');
+add(story,'p','After 14 unrelated invoices the user asked, “Which meeting room was booked?”');
+const stages=add(story,'section','');
+for(const [i,r] of d.prompts.entries()){
+ const card=add(stages,'article','');
+ add(card,'small',['Original budget','Tighter budget','After session deletion'][i]);
+ add(card,'strong',r.room?d.room:'Room absent');
+ add(card,'meter','').setAttribute('aria-label','Words used');
+ const meter=card.querySelector('meter');meter.max=r.limit;meter.value=r.count;
+ add(card,'p',r.count+' of '+r.limit+' words · '+r.dropped+' dropped');
+}
+add(story,'p','A five-word limit returned HTTP '+d.invalid+'. The mandatory instructions and question could not fit.');
+add(story,'p','The test verified both open tasks, the corrected preference and the empty export after deletion.');
+add(story,'pre','python -m scripts.demo');
+function view(demo){
+ el('inspection').hidden=demo;story.hidden=!demo;
+ el('compare').setAttribute('aria-pressed',String(!demo));el('replay').setAttribute('aria-pressed',String(demo));
+}
+el('compare').onclick=()=>view(false);
+el('replay').onclick=()=>view(true);
 document.querySelectorAll('select').forEach(s=>s.onchange=draw);draw();
 </script>
 </html>

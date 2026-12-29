@@ -1,4 +1,5 @@
 import logging
+import re
 from dataclasses import dataclass, field
 from typing import Dict
 
@@ -30,20 +31,23 @@ class RuleGate:
         top_type = max(probs, key=probs.get) if probs else "none"
         conf = probs.get(top_type, 0.0)
         # A direct statement is strong evidence even with a single matching cue.
-        explicit = lower.strip().startswith(
-            (
-                "i prefer ",
-                "i must ",
-                "i cannot ",
-                "task:",
-                "todo:",
-                "we decided ",
-                "decision:",
-                "remind me ",
-                "i like ",
-                "i love ",
-                "i do not like ",
+        explicit = any(
+            part.strip().startswith(
+                (
+                    "i prefer ",
+                    "i must ",
+                    "i cannot ",
+                    "task:",
+                    "todo:",
+                    "we decided ",
+                    "decision:",
+                    "remind me ",
+                    "i like ",
+                    "i love ",
+                    "i do not like ",
+                )
             )
+            for part in re.split(r"[.;\n]", lower)
         )
         reversal = lower.rstrip(".! ").endswith((" are okay now", " is okay now"))
         worthy = conf >= threshold or explicit or reversal

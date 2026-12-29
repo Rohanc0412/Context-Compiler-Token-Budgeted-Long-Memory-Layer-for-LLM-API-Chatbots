@@ -1,0 +1,20 @@
+{
+  "adaptive": {
+    "input": 28902,
+    "missing": 27,
+    "n": 100,
+    "whole": 64
+  },
+  "adaptive_v2": {
+    "input": 26743,
+    "missing": 27,
+    "n": 100,
+    "whole": 67
+  },
+  "recent": {
+    "input": 30167,
+    "missing": 11,
+    "n": 100,
+    "whole": 89
+  }
+}

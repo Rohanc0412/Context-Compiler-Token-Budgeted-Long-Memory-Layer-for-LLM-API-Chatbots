@@ -9,6 +9,11 @@ except ImportError:
 class Settings(BaseSettings):
     app_name: str = "LLM Context Compiler and Memory Layer"
     api_keys: dict[str, str] = Field(default_factory=dict, env="API_KEYS", repr=False)
+    operator_ids: list[str] = Field(default_factory=list)
+    max_request_bytes: int = Field(65536, gt=0)
+    max_inflight: int = Field(16, gt=0)
+    requests_per_minute: int = Field(120, gt=0)
+    outbox_delay: float = Field(8.0, gt=0)
     async_summaries: bool = Field(False, env="ASYNC_SUMMARIES")
     environment: str = Field("local", env="ENVIRONMENT")
     database_url: str = Field("postgresql+psycopg2://app:app@db:5432/app", env="DATABASE_URL")
@@ -18,7 +23,15 @@ class Settings(BaseSettings):
     openai_api_key: str | None = Field(None, env="OPENAI_API_KEY")
     input_token_budget: int = Field(3000, env="INPUT_TOKEN_BUDGET")
     max_output_tokens: int = Field(512, env="MAX_OUTPUT_TOKENS")
+    provider_timeout: float = Field(20, gt=0)
+    chat_model: str = "gpt-3.5-turbo-0125"
     context_window: int = Field(4096, env="CONTEXT_WINDOW")
+    search_method: str = "fusion"
+    candidate_pool: int = Field(0, ge=0, le=400)
+    exact_fallback_limit: int = Field(1000, ge=0)
+    local_chat_path: str | None = None
+    local_context_policy: str = Field("current", regex="^(current|adaptive|adaptive_v2)$")
+    local_embedding_path: str | None = None
     retrieval_top_k: int = Field(12, env="RETRIEVAL_TOP_K")
     summary_interval: int = Field(10, gt=0, env="SUMMARY_INTERVAL")
     summary_high_utilization: float = Field(0.9, env="SUMMARY_HIGH_UTILIZATION")

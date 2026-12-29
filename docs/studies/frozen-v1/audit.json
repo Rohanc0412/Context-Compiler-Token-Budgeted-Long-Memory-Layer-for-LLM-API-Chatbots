@@ -1,0 +1,96 @@
+{
+  "groups": {
+    "all": {
+      "challenger_at_cap": 27,
+      "challenger_missing_last": 27,
+      "lower_overlap": 24,
+      "mean_f1_delta": -0.011731778048695428,
+      "mean_input_delta": -12.65,
+      "pairs": 100,
+      "recent_at_cap": 27,
+      "recent_missing_last": 11,
+      "same_answer": 62,
+      "same_prompt": 62,
+      "same_sources": 62
+    },
+    "history_multiple": {
+      "challenger_at_cap": 0,
+      "challenger_missing_last": 2,
+      "lower_overlap": 2,
+      "mean_f1_delta": -0.02497166581515328,
+      "mean_input_delta": -2.142857142857143,
+      "pairs": 7,
+      "recent_at_cap": 0,
+      "recent_missing_last": 1,
+      "same_answer": 3,
+      "same_prompt": 3,
+      "same_sources": 3
+    },
+    "history_one": {
+      "challenger_at_cap": 27,
+      "challenger_missing_last": 25,
+      "lower_overlap": 22,
+      "mean_f1_delta": -0.010735227356596454,
+      "mean_input_delta": -13.440860215053764,
+      "pairs": 93,
+      "recent_at_cap": 27,
+      "recent_missing_last": 10,
+      "same_answer": 59,
+      "same_prompt": 59,
+      "same_sources": 59
+    },
+    "route_followup": {
+      "challenger_at_cap": 22,
+      "challenger_missing_last": 12,
+      "lower_overlap": 10,
+      "mean_f1_delta": 0.0014017796487666577,
+      "mean_input_delta": 11.7012987012987,
+      "pairs": 77,
+      "recent_at_cap": 21,
+      "recent_missing_last": 9,
+      "same_answer": 54,
+      "same_prompt": 54,
+      "same_sources": 54
+    },
+    "route_general": {
+      "challenger_at_cap": 1,
+      "challenger_missing_last": 0,
+      "lower_overlap": 0,
+      "mean_f1_delta": 0.0,
+      "mean_input_delta": 0.0,
+      "pairs": 8,
+      "recent_at_cap": 1,
+      "recent_missing_last": 0,
+      "same_answer": 8,
+      "same_prompt": 8,
+      "same_sources": 8
+    },
+    "route_personal": {
+      "challenger_at_cap": 2,
+      "challenger_missing_last": 9,
+      "lower_overlap": 9,
+      "mean_f1_delta": -0.09071715813084362,
+      "mean_input_delta": -164.77777777777777,
+      "pairs": 9,
+      "recent_at_cap": 3,
+      "recent_missing_last": 1,
+      "same_answer": 0,
+      "same_prompt": 0,
+      "same_sources": 0
+    },
+    "route_recall": {
+      "challenger_at_cap": 2,
+      "challenger_missing_last": 6,
+      "lower_overlap": 5,
+      "mean_f1_delta": -0.07744340244116384,
+      "mean_input_delta": -113.83333333333333,
+      "pairs": 6,
+      "recent_at_cap": 2,
+      "recent_missing_last": 1,
+      "same_answer": 0,
+      "same_prompt": 0,
+      "same_sources": 0
+    }
+  },
+  "source": "f990f70051b508c87ad5a8f7cbb51768750593cc392ca41b9acc3bace33e3dc8"
+}

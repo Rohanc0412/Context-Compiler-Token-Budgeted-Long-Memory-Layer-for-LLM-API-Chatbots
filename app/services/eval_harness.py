@@ -12,6 +12,7 @@ from app.services.compiler import CompilerInput, ContextCompiler, WhitespaceToke
 from app.services.embedding import MockEmbeddingProvider
 from app.services.memory_pipeline import MemoryPipeline
 from app.services.retrieval import RetrievalService
+from app.services.visibility import history
 
 
 @dataclass(frozen=True)
@@ -85,7 +86,7 @@ class EvalHarness:
             case.question,
             [],
             memories,
-            events[-10:],
+            history(session, "fixture", "test", 10),
             None,
             input_budget_tokens=budget,
             max_output_tokens=32,
@@ -110,8 +111,11 @@ class EvalHarness:
                 "input_count": trace.total_input_tokens,
             }
             if inspect:
-                result[method].update(prompt=trace.compiled_prompt, sections=trace.section_token_counts,
-                                      dropped=trace.dropped_items)
+                result[method].update(
+                    prompt=trace.compiled_prompt,
+                    sections=trace.section_token_counts,
+                    dropped=trace.dropped_items,
+                )
         return result
 
     def benchmark(self, suite_name=None, turns=100, budget=128, inspect=False):

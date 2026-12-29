@@ -5,9 +5,13 @@ import pytest
 os.environ.update(
     ENVIRONMENT="local",
     API_KEYS="{}",
+    OPERATOR_IDS="[]",
     ASYNC_SUMMARIES="false",
     DATABASE_URL="sqlite:///:memory:",
     ENABLE_OPENAI_CLIENT="false",
+    LOCAL_EMBEDDING_PATH="",
+    LOCAL_CHAT_PATH="",
+    SEARCH_METHOD="fusion",
     MEMORY_GATE_PRETRAINED_ENABLED="false",
     LLM_MEMORY_EXTRACTOR_ENABLED="false",
     SPACY_MATCHER_ENABLED="false",
@@ -35,14 +39,8 @@ def engine():
 
 @pytest.fixture
 def db_session(engine):
-    connection = engine.connect()
-    transaction = connection.begin()
-    SessionTesting = sessionmaker(bind=connection, autocommit=False, autoflush=False, future=True)
-    session = SessionTesting()
-    yield session
-    session.close()
-    transaction.rollback()
-    connection.close()
+    with sessionmaker(bind=engine, autoflush=False)() as session:
+        yield session
 
 
 @pytest.fixture
@@ -50,8 +48,9 @@ def client(db_session):
     def override_get_db():
         try:
             yield db_session
-        finally:
-            pass
+        except Exception:
+            db_session.rollback()
+            raise
 
     app.dependency_overrides[get_db] = override_get_db
     try:

@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.db import models
 from app.services.llm_client import get_llm_client
+from app.services.visibility import active, history
 
 
 class SummaryService:
@@ -24,84 +25,64 @@ class SummaryService:
             return {k: self._stringify_uuids(v) for k, v in obj.items()}
         return obj
 
-    def generate_summary(self, db: Session, user_id: str, session_id: str) -> models.Summary:
-        if self.settings.use_llm_summary:
-            return self.generate_summary_llm(db, user_id, session_id)
-        memories = (
-            db.query(models.Memory)
-            .filter(
-                models.Memory.user_id == user_id,
-                models.Memory.session_id == session_id,
-                models.Memory.status == "active",
+    def generate_summary(self, db, user_id, session_id):
+        from fastapi import HTTPException
+
+        from app.services.state import lock_owner, preferences
+
+        cfg = preferences(db, user_id)
+        if not cfg.enable_memory:
+            raise HTTPException(409, "Memory disabled")
+        scope = dict(user_id=user_id, session_id=session_id)
+
+        def version():
+            row = (
+                db.query(models.Event.id)
+                .filter_by(**scope)
+                .order_by(models.Event.created_at.desc(), models.Event.id.desc())
+                .first()
             )
-            .all()
-        )
+            return row[0] if row else None
+
+        original = version()
+        if self.settings.use_llm_summary:
+            content = self.generate_summary_llm(db, user_id, session_id)
+        else:
+            content = self.rules(db, user_id, session_id)
+        lock_owner(db, user_id, cfg.epoch)
+        if version() != original:
+            raise HTTPException(409, "History changed during summarization")
+        previous = db.query(models.Summary).filter_by(**scope, last_event_id=original).first()
+        if previous:
+            return previous
+        summary = models.Summary(**scope, summary_json=content, last_event_id=original)
+        db.add(summary)
+        db.flush()
+        return summary
+
+    def rules(self, db, user_id, session_id):
+        memories = active(db, user_id, session_id)
         grouped: Dict[str, List[dict]] = defaultdict(list)
         for mem in memories:
             grouped[mem.type].append(
                 {"value": mem.value_json, "source_event_ids": mem.source_event_ids, "status": mem.status}
             )
-        events = (
-            db.query(models.Event)
-            .filter(models.Event.user_id == user_id, models.Event.session_id == session_id)
-            .order_by(models.Event.created_at.desc())
-            .limit(5)
-            .all()
-        )
-        retired = (
-            db.query(models.Memory)
-            .filter_by(user_id=user_id, session_id=session_id, status="outdated")
-            .all()
-        )
-        retired_ids = {str(eid) for m in retired for eid in m.source_event_ids}
-        events = [e for e in events if str(e.id) not in retired_ids]
+        events = history(db, user_id, session_id, 5)[::-1]
         key_context = [{"event_id": str(ev.id), "role": ev.role, "text": ev.text} for ev in events][::-1]
         summary_json = {
             "preferences": grouped.get("preference", []),
             "active_constraints": grouped.get("constraint", []),
             "open_tasks": grouped.get("task", []),
+            "facts": grouped.get("fact", []),
             "decisions": grouped.get("decision", []),
             "key_context": key_context,
         }
-        summary_json = self._stringify_uuids(summary_json)
-        last_event = events[0] if events else None
-        summary = models.Summary(
-            user_id=user_id,
-            session_id=session_id,
-            summary_json=summary_json,
-            last_event_id=last_event.id if last_event else None,
-        )
-        db.add(summary)
-        db.commit()
-        db.refresh(summary)
-        return summary
+        return self._stringify_uuids(summary_json)
 
-    def generate_summary_llm(self, db: Session, user_id: str, session_id: str) -> models.Summary:
+    def generate_summary_llm(self, db: Session, user_id: str, session_id: str) -> dict:
         # Pull recent events for context
-        events = (
-            db.query(models.Event)
-            .filter(models.Event.user_id == user_id, models.Event.session_id == session_id)
-            .order_by(models.Event.created_at.desc())
-            .limit(self.settings.summary_window_events)
-            .all()
-        )
-        retired = (
-            db.query(models.Memory)
-            .filter_by(user_id=user_id, session_id=session_id, status="outdated")
-            .all()
-        )
-        retired_ids = {str(eid) for m in retired for eid in m.source_event_ids}
-        events = [e for e in reversed(events) if str(e.id) not in retired_ids]
-        memories = (
-            db.query(models.Memory)
-            .filter(
-                models.Memory.user_id == user_id,
-                models.Memory.session_id == session_id,
-                models.Memory.status == "active",
-            )
-            .all()
-        )
-
+        events = history(db, user_id, session_id, self.settings.summary_window_events)
+        memories = active(db, user_id, session_id)
         transcript = "\n".join([f"{ev.role}: {ev.text}" for ev in events])
         memory_lines = "\n".join([f"{m.type}: {m.value_json.get('text')}" for m in memories])
         prompt = (
@@ -115,6 +96,8 @@ class SummaryService:
         summary_json: Dict[str, object]
         try:
             summary_json = json.loads(llm_text)
+            if not isinstance(summary_json, dict):
+                raise ValueError("Expected object")
         except Exception:
             summary_json = {
                 "model_summary": llm_text,
@@ -127,15 +110,4 @@ class SummaryService:
                 ],
             }
 
-        summary_json = self._stringify_uuids(summary_json)
-        last_event = events[-1] if events else None
-        summary = models.Summary(
-            user_id=user_id,
-            session_id=session_id,
-            summary_json=summary_json,
-            last_event_id=last_event.id if last_event else None,
-        )
-        db.add(summary)
-        db.commit()
-        db.refresh(summary)
-        return summary
+        return self._stringify_uuids(summary_json)

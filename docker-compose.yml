@@ -25,23 +25,30 @@ services:
       retries: 5
   api:
     build: .
-    env_file: .env
+    env_file: ${COMPILER_ENV_FILE:-.env}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/ready', timeout=3).close()"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
     depends_on:
       db:
         condition: service_healthy
       redis:
-        condition: service_started
+        condition: service_healthy
     ports:
       - "127.0.0.1:8000:8000"
   worker:
     build: .
     command: ["dramatiq", "app.worker", "-p", "1", "-t", "1"]
-    env_file: .env
+    env_file: ${COMPILER_ENV_FILE:-.env}
     depends_on:
+      api:
+        condition: service_healthy
       db:
         condition: service_healthy
       redis:
-        condition: service_started
+        condition: service_healthy
 volumes:
   pgdata:
     driver: local

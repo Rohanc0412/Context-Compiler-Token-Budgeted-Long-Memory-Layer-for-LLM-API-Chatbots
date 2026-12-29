@@ -1,7 +1,7 @@
 from typing import Any, Dict, List, Literal, Optional
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StrictBool, root_validator
 
 
 class EventCreate(BaseModel):
@@ -66,6 +66,20 @@ class MemoryExportResponse(BaseModel):
 class MemoryDeleteRequest(BaseModel):
     user_id: str = Field(..., min_length=1)
     session_id: Optional[str] = Field(None, min_length=1)
+
+    all_sessions: StrictBool = False
+
+    @root_validator
+    def explicit_scope(cls, values):
+        if bool(values.get("session_id")) == bool(values.get("all_sessions")):
+            raise ValueError("Specify one session_id or all_sessions=true")
+        return values
+
+
+class MemorySettings(BaseModel):
+    user_id: str = Field(..., min_length=1)
+    enable_memory: StrictBool
+    redaction_enabled: StrictBool = True
 
 
 class EvalRunRequest(BaseModel):

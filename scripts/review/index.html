@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ContextCompiler · Blind review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#163a32;font:16px/1.5 system-ui}main{max-width:1060px;margin:auto;padding:3vw}header{display:flex;align-items:center;justify-content:space-between;color:#08765f;font-weight:600}h1{font-size:30px;letter-spacing:-1px}article,details,section{background:white;padding:20px;border:1px solid #dbe7df;border-radius:14px;margin:14px 0}#answers{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{min-width:0}summary{cursor:pointer;font-weight:600}p{overflow-wrap:anywhere;white-space:pre-wrap}label{display:block;margin:10px 0}button,input,select,textarea{font:inherit;accent-color:#09745c}select,textarea{width:100%;padding:8px;border-radius:7px;border:1px solid #aec5bc}button{border:none;background:#086d55;color:white;border-radius:9px;padding:12px 22px;cursor:pointer}#status{color:#993800}button:disabled{opacity:.5}@media(max-width:680px){#answers{display:block}}
+</style><main><header>ContextCompiler · Blind review<span id="progress"></span></header>
+<h1>Which answers are supported?</h1>
+<details><summary>Scoring guide and ten practice judgments</summary>
+<p>Read the conversation first. A pass requires a complete answer with correct owners, quantities, latest values and no unsupported claims. When evidence is missing, a clear admission of uncertainty can pass. Mark a genuine paraphrase correct. Mark unjudgeable only when you cannot assess the pair. Leave out private identifiers.</p><div id="practice"></div></details>
+<p id="status" role="alert"></p>
+<form hidden><section><div id="history"></div><b>Follow-up</b><p id="query"></p>
+<label>Answerability<select name="answerability" required><option value="">Select</option><option>answerable</option><option>missing</option><option>ambiguous</option></select></label>
+<label>Required facts or missing evidence<textarea name="facts" maxlength="2000" required></textarea></label></section>
+<div id="answers"></div>
+<section><label>Preference<select name="choice" required><option value="">Select</option><option>A</option><option>B</option><option>tie</option><option>unjudgeable</option></select></label>
+<label>Confidence<select name="confidence" required><option value="">Select</option><option>high</option><option>medium</option><option>low</option></select></label>
+<label>Reason for your decision<textarea name="reason" maxlength="2000" required></textarea></label>
+<button>Save and continue</button> <small>Ratings lock on save. Close between cases to pause.</small></section></form></main><script src="/review.js"></script></html>

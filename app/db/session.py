@@ -16,7 +16,7 @@ def _json_value(value):
 
 
 def make_engine(url: str):
-    options = {}
+    options = {"hide_parameters": True}
     if url.startswith("sqlite"):
         options["connect_args"] = {"check_same_thread": False}
         options["json_serializer"] = lambda data: json.dumps(data, default=_json_value)
@@ -37,5 +37,8 @@ def get_db():
     db = SessionLocal()
     try:
         yield db
+    except Exception:
+        db.rollback()
+        raise
     finally:
         db.close()

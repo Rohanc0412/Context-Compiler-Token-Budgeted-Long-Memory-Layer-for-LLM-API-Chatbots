@@ -48,6 +48,9 @@ def offline():
     os.environ.update(
         DATABASE_URL="sqlite:///:memory:",
         ENABLE_OPENAI_CLIENT="false",
+        LOCAL_EMBEDDING_PATH="",
+        LOCAL_CHAT_PATH="",
+        SEARCH_METHOD="fusion",
         CONTEXT_WINDOW="4096",
         MAX_OUTPUT_TOKENS="512",
     )
